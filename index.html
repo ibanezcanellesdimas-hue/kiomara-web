@@ -225,6 +225,19 @@ a { color: inherit; }
 .topo-hueco.sale .topo-bicho, .topo-hueco.sale-malo .topo-malo { transform: translate(-50%, -32%); }
 .topo-hueco.pillado { animation: sacude .25s ease; }
 .topo-hueco:focus-visible { outline: 3px solid var(--marino); outline-offset: 2px; }
+.rastro { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: min(340px, 100%); aspect-ratio: 1; padding: 10px; border-radius: 50%; background: var(--marino); touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.rastro-pad { position: relative; border: 0; padding: 0; cursor: pointer; background: var(--c); filter: brightness(.72) saturate(.85); transition: filter .12s, transform .12s; -webkit-tap-highlight-color: transparent; color: #fff; font: 800 clamp(.8rem, 3.4vw, .95rem)/1 var(--f-display); letter-spacing: .02em; display: flex; align-items: center; justify-content: center; text-shadow: 0 1px 2px rgba(0,0,0,.35); }
+.rastro-pad:nth-child(1) { border-radius: 100% 8px 8px 8px; }
+.rastro-pad:nth-child(2) { border-radius: 8px 100% 8px 8px; }
+.rastro-pad:nth-child(3) { border-radius: 8px 8px 8px 100%; }
+.rastro-pad:nth-child(4) { border-radius: 8px 8px 100% 8px; }
+.rastro-pad[data-r="lobatos"] { color: var(--marino); text-shadow: none; }
+.rastro-pad.luz { filter: brightness(1.18) saturate(1.1); transform: scale(1.03); box-shadow: 0 0 22px var(--c); }
+.rastro-pad:focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
+.rastro-centro { position: absolute; left: 50%; top: 50%; width: 34%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: var(--bg); border: 6px solid var(--marino); display: grid; place-items: center; pointer-events: none; }
+.rastro-centro img { width: 70%; height: auto; transition: transform .2s; }
+.rastro-centro.habla img { transform: rotate(-8deg) scale(1.08); }
+.rastro.espera .rastro-pad { cursor: default; }
 .memoria { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; width: min(380px, 100%); }
 .memoria-carta { position: relative; aspect-ratio: 1; border: 0; padding: 0; border-radius: 12px; cursor: pointer; background: none; perspective: 600px; }
 .memoria-cara, .memoria-dorso { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 12px; backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: transform .35s ease; box-shadow: 0 3px 8px rgba(27,42,74,0.18); }
@@ -3006,7 +3019,7 @@ img.foto, video.foto, img.noticia-img { cursor: zoom-in; }
               <div class="mj-ayuda-caja">
                 <h3>Cómo se juega</h3>
                 <ul>
-                  <li>Cada semana hay un minijuego nuevo. Ahora es <b>Pilla a Kiocol</b>: el caracol se asoma por las tiendas y tienes que tocarlo antes de que se esconda. Consigue 15 puntos en 30 segundos. Si tocas el escorpión, pierdes 2 puntos.</li>
+                  <li>Cada semana hay un minijuego nuevo. Ahora es <b>Sigue el rastro</b>: Kiocol enciende las ramas en orden y tienes que repetirlo. En cada ronda el rastro es un paso más largo. Llega a la ronda 8 para ganar. Si fallas, vuelves a empezar.</li>
                   <li>Si lo resuelves, ganas un <b>sobre con 4 cromos</b>.</li>
                   <li>Además, cada día puedes abrir gratis el <b>sobre diario</b>, con 1 cromo.</li>
                   <li>Los cromos no se repiten. Mientras dura una <b>edición limitada</b> (ahora, Halloween), cada cromo del sobre tiene un 15 % de ser de esa edición. Si no, probabilidad de cada rareza: legendaria 1 %, épica 9 %, rara 20 % y común 70 %.</li>
@@ -3736,7 +3749,7 @@ img.foto, video.foto, img.noticia-img { cursor: zoom-in; }
   // Retos del minijuego. Los cromos y los intentos se guardan en el navegador de cada persona.
   // La respuesta no está escrita: solo su "huella" (se calcula con limpiarRespuesta + huella).
   var RETOS_LOCALES = [
-    { id: 11, tipo: 'Pilla a Kiocol', titulo: 'Pilla a Kiocol', orden: 1 }
+    { id: 12, tipo: 'Rastro', titulo: 'Sigue el rastro', orden: 1 }
   ];
   function limpiarRespuesta(t) {
     return (t || '').trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/^(el|la|los|las|un|una|unos|unas)\s+/, '').replace(/[^a-z0-9ñ]/g, '');
@@ -3750,7 +3763,7 @@ img.foto, video.foto, img.noticia-img { cursor: zoom-in; }
   }
   // Cambiar el número reinicia los cromos e intentos de todo el mundo
   // SEMANA: súbelo en 1 para empezar un minijuego nuevo. Los cromos se guardan aparte y no se pierden.
-  var SEMANA = 28;
+  var SEMANA = 29;
   var GUARDADO = 'kiomara-minijuego-semana-' + SEMANA, GUARDADO_CROMOS = 'kiomara-cromos-5', GUARDADO_DIARIO = 'kiomara-sobre-diario-5';
   var GUARDADOS_ANTERIORES = [];
   // Al cambiar de número se reinicia el minijuego, pero se conservan los cromos de la versión anterior
@@ -4344,6 +4357,7 @@ img.foto, video.foto, img.noticia-img { cursor: zoom-in; }
       if (r.tipo === 'Wordle') { pintarWordle(r, art, bDice); mjRetos.appendChild(art); return; }
       if (r.tipo === 'Laberinto') { pintarLaberinto(r, art, bDice); mjRetos.appendChild(art); return; }
       if (r.tipo === 'Caracol volador') { pintarVolador(r, art, bDice); mjRetos.appendChild(art); return; }
+      if (r.tipo === 'Rastro') { pintarRastro(r, art, bDice); mjRetos.appendChild(art); return; }
       if (r.tipo === 'Pilla a Kiocol') { pintarTopo(r, art, bDice); mjRetos.appendChild(art); return; }
       if (r.tipo === 'Memoria') { pintarMemoria(r, art, bDice); mjRetos.appendChild(art); return; }
       if (r.tipo === 'Atrapa') { pintarAtrapa(r, art, bDice); mjRetos.appendChild(art); return; }
@@ -4536,6 +4550,87 @@ img.foto, video.foto, img.noticia-img { cursor: zoom-in; }
   }
   // ---- Caracol volador: tipo Flappy Bird. Pasa META troncos para ganar el sobre ----
   // ---- Pilla a Kiocol: el caracol se asoma por las tiendas; tócalo antes de que se esconda (¡el escorpión no!) ----
+  // ---- Sigue el rastro (tipo "Simón dice"): repite el orden en que Kiocol enciende las ramas ----
+  function pintarRastro(r, art, bDice) {
+    var META = r.meta || 8;
+    var RAMAS = [['lobatos', 'Lobatos', '--lobatos', 392], ['rangers', 'Rangers', '--rangers', 330], ['pioneros', 'Pioneros', '--pioneros', 262], ['rutas', 'Rutas', '--rutas', 196]];
+    var datos = wordle[r.id] || (wordle[r.id] = {}), hecho = !!conseguidos[r.id];
+    art.classList.add('reto--laberinto', 'reto--rastro');
+    art.appendChild(el('p', 'wordle-intro', 'Mira el orden en que Kiocol enciende las ramas y repítelo. Cada ronda añade un paso. Llega a la ronda ' + META + '.'));
+    var info = el('p', 'laberinto-tiempo'); var campo = el('div', 'rastro espera');
+    var empezar = el('button', 'btn btn--oliva', '¡Empezar!'); empezar.type = 'button';
+    var record = el('p', 'laberinto-tiempo'); var est = el('p', 'reto-estado'); est.setAttribute('role', 'status');
+    [info, campo, empezar, record, est].forEach(function (n) { art.appendChild(n); });
+    var pads = RAMAS.map(function (ra, i) {
+      var b = el('button', 'rastro-pad', ra[1]); b.type = 'button'; b.dataset.r = ra[0];
+      b.style.setProperty('--c', 'var(' + ra[2] + ')'); b.setAttribute('aria-label', ra[1]);
+      b.addEventListener('pointerdown', function (e) { e.preventDefault(); pulsar(i); });
+      b.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pulsar(i); } });
+      campo.appendChild(b); return b;
+    });
+    var centro = el('div', 'rastro-centro'); var ki = el('img'); ki.src = 'caracol.webp'; ki.alt = ''; centro.appendChild(ki);
+    campo.appendChild(centro);
+    if (hecho) { est.className = 'reto-estado bien'; est.textContent = '¡Resuelto! Ya has ganado el sobre de esta semana. Puedes seguir jugando para batir tu récord.'; bDice.textContent = '¡Qué buen rastreador!'; }
+    else bDice.textContent = '¿Me sigues el rastro?';
+    var audio = null;
+    function sonar(i, ms) {
+      try {
+        audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+        var o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime;
+        o.type = 'triangle'; o.frequency.value = RAMAS[i][3]; o.connect(g); g.connect(audio.destination);
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.18, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + ms / 1000);
+        o.start(t); o.stop(t + ms / 1000 + 0.05);
+      } catch (e) {}
+    }
+    function encender(i, ms) { pads[i].classList.add('luz'); sonar(i, ms); setTimeout(function () { pads[i].classList.remove('luz'); }, ms); }
+    var serie = [], paso = 0, turno = false, jugando = false, timers = [];
+    function pintarInfo() { info.textContent = jugando ? 'Ronda ' + serie.length + ' / ' + META : 'Ronda 0 / ' + META; record.textContent = datos.mejor ? 'Récord: ronda ' + datos.mejor : ''; }
+    function limpiar() { timers.forEach(clearTimeout); timers = []; }
+    function mostrar() {
+      turno = false; paso = 0; campo.classList.add('espera'); centro.classList.add('habla');
+      bDice.textContent = serie.length === 1 ? '¡Mira bien!' : ['¡Sígueme!', '¡Atento!', '¡Otro paso más!'][Math.floor(Math.random() * 3)];
+      var dur = Math.max(260, 560 - serie.length * 30), hueco = Math.max(120, 220 - serie.length * 10);
+      serie.forEach(function (i, k) { timers.push(setTimeout(function () { if (!document.body.contains(art) || art.closest('[hidden]')) return; encender(i, dur); }, 500 + k * (dur + hueco))); });
+      timers.push(setTimeout(function () { turno = true; campo.classList.remove('espera'); centro.classList.remove('habla'); bDice.textContent = '¡Tu turno!'; }, 500 + serie.length * (dur + hueco)));
+    }
+    function nuevaRonda() { serie.push(Math.floor(Math.random() * 4)); pintarInfo(); mostrar(); }
+    function pulsar(i) {
+      if (!jugando || !turno) return;
+      encender(i, 220);
+      if (i !== serie[paso]) { fallar(); return; }
+      paso++;
+      if (paso < serie.length) return;
+      turno = false; campo.classList.add('espera');
+      var superada = serie.length;
+      if (superada > (datos.mejor || 0)) { datos.mejor = superada; guardarLocal(); }
+      if (superada >= META && !hecho) { ganar(); return; }
+      bDice.textContent = ['¡Bien!', '¡Eso es!', '¡Perfecto!'][Math.floor(Math.random() * 3)];
+      timers.push(setTimeout(nuevaRonda, 700));
+    }
+    function fallar() {
+      jugando = false; turno = false; limpiar(); campo.classList.add('espera'); centro.classList.remove('habla');
+      art.classList.remove('fallo'); void art.offsetWidth; art.classList.add('fallo');
+      empezar.hidden = false; empezar.textContent = 'Jugar otra vez';
+      var llegada = serie.length - 1;
+      if (!hecho) { est.className = 'reto-estado mal'; est.textContent = '¡Te has perdido! Has superado ' + llegada + (llegada === 1 ? ' ronda' : ' rondas') + '. Necesitas ' + META + '.'; }
+      bDice.textContent = '¡Por ahí no era!'; pintarInfo();
+    }
+    function ganar() {
+      hecho = true; conseguidos[r.id] = true; var premio = abrirSobre(); guardarLocal();
+      art.classList.add('acierto'); bDice.textContent = '¡Lo logramos!';
+      est.className = 'reto-estado bien'; est.textContent = premio.length ? '¡Lo has conseguido! Abre tu sobre de cromos.' : '¡Lo has conseguido! Ya tienes todos los cromos.';
+      confeti(art);
+      timers.push(setTimeout(function () { mostrarPremio(premio); }, calmaJuego ? 0 : 1500));
+      jugando = false; empezar.hidden = false; empezar.textContent = 'Jugar otra vez';
+    }
+    empezar.addEventListener('click', function () {
+      if (!document.body.contains(art)) return;
+      limpiar(); serie = []; jugando = true; empezar.hidden = true;
+      if (!hecho) { est.className = 'reto-estado'; est.textContent = ''; }
+      nuevaRonda();
+    });
+    pintarInfo();
+  }
   function pintarTopo(r, art, bDice) {
     var META = r.meta || 15, DURACION = 30;
     var datos = wordle[r.id] || (wordle[r.id] = {}), hecho = !!conseguidos[r.id];
