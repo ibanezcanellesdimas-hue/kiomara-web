@@ -3009,7 +3009,7 @@ img.foto, video.foto, img.noticia-img { cursor: zoom-in; }
                   <li>Cada semana hay un minijuego nuevo. Ahora es <b>Pilla a Kiocol</b>: el caracol se asoma por las tiendas y tienes que tocarlo antes de que se esconda. Consigue 15 puntos en 30 segundos. Si tocas el escorpión, pierdes 2 puntos.</li>
                   <li>Si lo resuelves, ganas un <b>sobre con 4 cromos</b>.</li>
                   <li>Además, cada día puedes abrir gratis el <b>sobre diario</b>, con 1 cromo.</li>
-                  <li>Los cromos no se repiten. Mientras dura una <b>edición limitada</b> (ahora, Halloween), cada cromo del sobre tiene un 15 % de ser de esa edición. Si no, probabilidad de cada rareza: legendaria 1 %, épica 9 %, rara 20 % y común 70 %.</li>
+                  <li>Los cromos no se repiten. Mientras dura una <b>edición limitada</b><span id="mj-edicion-ahora"></span>, cada cromo del sobre tiene un 15 % de ser de esa edición. Si no, probabilidad de cada rareza: legendaria 1 %, épica 9 %, rara 20 % y común 70 %.</li>
                   <li>Tus cromos se guardan en tu cuenta.</li>
                 </ul>
               </div>
@@ -3851,6 +3851,15 @@ img.foto, video.foto, img.noticia-img { cursor: zoom-in; }
     if (ed.desde) { var dd = ed.desde.split('-'); if (d < new Date(+dd[0], +dd[1] - 1, +dd[2])) return false; }
     return d <= new Date(+h[0], +h[1] - 1, +h[2], 23, 59, 59);
   }
+  // En la ayuda: pone "(ahora, <edición>)" con la edición que esté activa, o nada si no hay ninguna
+  function pintarEdicionAhora() {
+    var s = document.getElementById('mj-edicion-ahora'); if (!s) return;
+    var n = '';
+    for (var k in EDICIONES) { if (edicionActiva(k)) { n = EDICIONES[k].nombre; break; } }
+    s.textContent = n ? ' (ahora, ' + n + ')' : '';
+  }
+  pintarEdicionAhora();
+  setInterval(pintarEdicionAhora, 60000);
   // Un cromo se puede conseguir si es normal o si su edición sigue activa
   function obtenible(c) { return c.rareza !== 'limitada' || edicionActiva(c.edicion); }
   function esEspecial(rz) { return rz === 'epico' || rz === 'legendaria' || rz === 'limitada'; }
