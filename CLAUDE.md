@@ -24,6 +24,6 @@ Todo está en un único `index.html` (HTML + CSS + JS). Imágenes en `fotos/`, `
 - **Google**: Search Console verificado, `sitemap.xml` y `robots.txt`, favicon y JSON-LD de la organización en el `<head>`.
 - Si se cambian cookies o datos guardados, actualizar la tabla de cookies y el aviso de privacidad.
 
-## Pendiente
-- Rama `minijuego-rastro`: minijuego nuevo **Sigue el rastro** (tipo "Simón dice" con las 4 ramas, ganar en la ronda 8, `SEMANA = 29`). Ya está en el artefacto, pero NO en gskiomara.es hasta que el usuario lo pida.
-- En la ayuda del minijuego pone "edición limitada (ahora, Halloween)": preguntar si se cambia.
+- **Ediciones limitadas** (`EDICIONES`): la ayuda del minijuego muestra sola la que esté activa ("ahora, Navidad"), o nada si no hay ninguna. Navidad dura hasta el 06/01/2027.
+- Minijuego actual: **Sigue el rastro** (`SEMANA = 29`), publicado el 05/12/2026.
+- Subir a GitHub: `git push` desde aquí no tiene sesión iniciada; se sube con la web de GitHub en Chrome (Upload files), donde el usuario sí la tiene.
