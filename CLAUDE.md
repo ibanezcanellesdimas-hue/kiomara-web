@@ -13,10 +13,11 @@ Al empezar una sesión, lee también `ESTADO.md` (qué se hizo, qué falta y sig
 - Al terminar algo, actualizar `ESTADO.md` sin que lo pida y subirlo a GitHub.
 
 ## Trabajo entre PC y Mac
-- El usuario alterna PC (Windows) y MacBook. **GitHub es la copia que manda**, no la carpeta del Escritorio: en el PC, `Escritorio\Web Kiomara` no está dentro de OneDrive.
-- Al empezar: `git pull` (o clonar `https://github.com/ibanezcanellesdimas-hue/kiomara-web` si en ese ordenador no está). Al terminar: que todo quede subido a `main`.
+- El usuario alterna PC (Windows) y MacBook. La carpeta del proyecto es `Web Kiomara` dentro del Escritorio de OneDrive (PC: `%USERPROFILE%\OneDrive\Desktop\Web Kiomara`), que se sincroniza entre los dos. Nunca guardar nada en `%USERPROFILE%\Desktop` (ya no se usa).
+- Aun así, **GitHub es la copia que manda** (es lo que se publica). Al empezar: `git status` y `git pull`; si la carpeta no estuviera, clonar `https://github.com/ibanezcanellesdimas-hue/kiomara-web`. Al terminar: que todo quede subido a `main`. No trabajar a la vez en los dos ordenadores (OneDrive puede liar la carpeta `.git`).
+- Este proyecto no necesita Python ni node: es HTML estático. Si algún día hace falta un entorno, va en `%USERPROFILE%\Entornos\kiomara-web` (fuera del Escritorio), nunca dentro ni con uniones o symlinks.
 - **Subir a GitHub**: en el PC, `git push` no tiene sesión iniciada (la ventana de inicio de sesión se cierra sola) y el usuario no quiere hacerlo en la terminal. Se sube desde su **Chrome** (Claude in Chrome), donde sí tiene la sesión de GitHub: `github.com/ibanezcanellesdimas-hue/kiomara-web/upload/main` → subir los archivos cambiados → "Commit directly to the main branch". Después `git fetch` + `git reset --hard origin/main` para que la copia local quede igual. `git fetch`/`pull` sí funcionan sin sesión (el repo es público).
-- En el Mac no se ha probado todavía si `git push` funciona.
+- En el Mac no se ha probado todavía si `git` está instalado ni si `git push` funciona. Si no funciona, usar el mismo método de Chrome.
 
 ## Dónde está la web (hay dos copias, actualizar las dos)
 1. **GitHub Pages**: repo `ibanezcanellesdimas-hue/kiomara-web`, rama `main` → https://gskiomara.es (dominio en DonDominio, cuenta del grupo; renovación manual, caduca el 26/11/2027). Tarda 1-2 minutos en publicarse.
