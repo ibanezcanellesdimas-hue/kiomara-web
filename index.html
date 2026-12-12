@@ -3019,7 +3019,7 @@ img.foto, video.foto, img.noticia-img { cursor: zoom-in; }
               <div class="mj-ayuda-caja">
                 <h3>Cómo se juega</h3>
                 <ul>
-                  <li>Cada semana hay un minijuego nuevo. Ahora es <b>Sigue el rastro</b>: Kiocol enciende las ramas en orden y tienes que repetirlo. En cada ronda el rastro es un paso más largo. Llega a la ronda 8 para ganar. Si fallas, vuelves a empezar.</li>
+                  <li>Cada semana hay un minijuego nuevo. Ahora es <b>Caracol volador</b>: toca la pantalla (o pulsa espacio) para que Kiocol vuele y pase entre los troncos sin chocar. Pasa 15 troncos para ganar. Si chocas, vuelves a empezar.</li>
                   <li>Si lo resuelves, ganas un <b>sobre con 4 cromos</b>.</li>
                   <li>Además, cada día puedes abrir gratis el <b>sobre diario</b>, con 1 cromo.</li>
                   <li>Los cromos no se repiten. Mientras dura una <b>edición limitada</b><span id="mj-edicion-ahora"></span>, cada cromo del sobre tiene un 15 % de ser de esa edición. Si no, probabilidad de cada rareza: legendaria 1 %, épica 9 %, rara 20 % y común 70 %.</li>
@@ -3749,7 +3749,7 @@ img.foto, video.foto, img.noticia-img { cursor: zoom-in; }
   // Retos del minijuego. Los cromos y los intentos se guardan en el navegador de cada persona.
   // La respuesta no está escrita: solo su "huella" (se calcula con limpiarRespuesta + huella).
   var RETOS_LOCALES = [
-    { id: 12, tipo: 'Rastro', titulo: 'Sigue el rastro', orden: 1 }
+    { id: 13, tipo: 'Caracol volador', titulo: 'Caracol volador', meta: 15, orden: 1 }
   ];
   function limpiarRespuesta(t) {
     return (t || '').trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/^(el|la|los|las|un|una|unos|unas)\s+/, '').replace(/[^a-z0-9ñ]/g, '');
@@ -3763,7 +3763,7 @@ img.foto, video.foto, img.noticia-img { cursor: zoom-in; }
   }
   // Cambiar el número reinicia los cromos e intentos de todo el mundo
   // SEMANA: súbelo en 1 para empezar un minijuego nuevo. Los cromos se guardan aparte y no se pierden.
-  var SEMANA = 29;
+  var SEMANA = 30;
   var GUARDADO = 'kiomara-minijuego-semana-' + SEMANA, GUARDADO_CROMOS = 'kiomara-cromos-5', GUARDADO_DIARIO = 'kiomara-sobre-diario-5';
   var GUARDADOS_ANTERIORES = [];
   // Al cambiar de número se reinicia el minijuego, pero se conservan los cromos de la versión anterior
