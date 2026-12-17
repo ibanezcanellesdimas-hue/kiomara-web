@@ -26,8 +26,8 @@ Web del Grupo Scout Kiomara (https://gskiomara.es): un único `index.html` en Gi
 - No inventar cromos, nombres ni fechas: los pone el usuario.
 
 ## Pendiente / siguiente paso
-- Cuando el usuario pida minijuego nuevo: subir `SEMANA` a 31 y cambiar el "Ahora es …" de la ayuda.
-- El 07/01/2027 termina Navidad y no hay otra edición preparada: preguntar si quiere una nueva.
+- Minijuego nuevo: normalmente los sábados por la tarde, cuando el usuario lo pida. Entonces: subir `SEMANA` a 31 y cambiar el "Ahora es …" de la ayuda.
+- Navidad termina el 06/01/2027 (último día): sus cromos conseguidos pasan solos al baúl (comprobado en el código). No hay que hacer ni preguntar nada; si el grupo quiere otra edición, la pedirá.
 - En GitHub sigue la rama `minijuego-rastro`, ya incluida en `main`; se puede borrar si el usuario quiere.
 - En el Escritorio hay un `web-kiomara.zip` del 23/10/2026 (copia antigua); no se ha tocado.
 
@@ -40,5 +40,6 @@ _(Escrita el 17/12/2026 desde el Mac. Reescríbela al terminar algo.)_
 - `git push` no funciona en el Mac (falta iniciar sesión en GitHub): se usa el método de Chrome de `CLAUDE.md`.
 - ChatGPT casi agotado: no encargarle nada hasta el domingo 20/12/2026 a las 12:59.
 - La extensión de Claude ya está instalada en el Chrome del Mac: se sube desde ahí (elegir el navegador macOS, no el Windows).
+- El usuario explicó cómo lo hacen: el minijuego se cambia normalmente los sábados por la tarde, en el momento; al acabar una edición sus cromos se quedan en el baúl, y sacar otra es decisión del grupo.
 - No se ha tocado nada de la web.
-- Siguiente: lo que pida el usuario.
+- Siguiente: el minijuego nuevo cuando lo pida, u otro cambio.
