@@ -43,4 +43,6 @@ _(Escrita el 19/12/2026 desde el Mac. Reescríbela al terminar algo.)_
 - Probado en una copia local: dedo, flechas, caída, reintento, sobre de 4 cromos en la meta y récord guardado.
 - Publicado en GitHub (gskiomara.es) y en el artefacto.
 - ChatGPT no lo ha revisado (agotado hasta el domingo 20/12/2026 a las 12:59).
-- Siguiente: los dos tops, cuando el usuario quiera.
+- Tras publicarlo, el usuario avisó de que Kiocol no seguía bien al dedo. Arreglado (ahora va justo debajo del dedo) y publicado en la web y en el artefacto con su visto bueno. No se tocó `SEMANA`: nadie pierde cromos, sobres ni récords.
+- Comentó que en Pou se juega inclinando el móvil. Propuesto, sin hacer: un botón opcional «Jugar inclinando» (en iPhone pide permiso; en el artefacto no funciona, solo se puede probar en la web).
+- Siguiente: decidir lo de inclinar y hacer los dos tops.

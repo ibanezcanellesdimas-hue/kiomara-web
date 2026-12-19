@@ -3020,7 +3020,7 @@ img.foto, video.foto, img.noticia-img { cursor: zoom-in; }
               <div class="mj-ayuda-caja">
                 <h3>Cómo se juega</h3>
                 <ul>
-                  <li>Cada semana hay un minijuego nuevo. Ahora es <b>Salta, Kiocol</b>: Kiocol salta solo; arrastra el dedo (o usa las flechas) para moverlo de plataforma en plataforma. Si sale por un lado, aparece por el otro. Las plataformas agrietadas se rompen al pisarlas. Llega a 200 metros para ganar; cada galleta suma 5 puntos a tu récord. Si te caes, vuelves a empezar.</li>
+                  <li>Cada semana hay un minijuego nuevo. Ahora es <b>Salta, Kiocol</b>: Kiocol salta solo; desliza el dedo por la pantalla del juego y Kiocol irá justo donde lo pongas (en el ordenador, con el ratón o las flechas). Las plataformas agrietadas se rompen al pisarlas. Llega a 200 metros para ganar; cada galleta suma 5 puntos a tu récord. Si te caes, vuelves a empezar.</li>
                   <li>Si lo resuelves, ganas un <b>sobre con 4 cromos</b>.</li>
                   <li>Además, cada día puedes abrir gratis el <b>sobre diario</b>, con 1 cromo.</li>
                   <li>Los cromos no se repiten. Mientras dura una <b>edición limitada</b><span id="mj-edicion-ahora"></span>, cada cromo del sobre tiene un 15 % de ser de esa edición. Si no, probabilidad de cada rareza: legendaria 1 %, épica 9 %, rara 20 % y común 70 %.</li>
@@ -5048,7 +5048,9 @@ img.foto, video.foto, img.noticia-img { cursor: zoom-in; }
     function paso(dt) {
       reloj += dt; aplasta = Math.max(0, aplasta - dt * 5); cartel = Math.max(0, cartel - dt);
       if (teclas.izq) objetivo = x - 40; else if (teclas.der) objetivo = x + 40;
-      var dx = Math.max(-VELX * dt, Math.min(VELX * dt, objetivo - x));
+      // Con las flechas va a velocidad fija; con el dedo se pega a él casi al instante
+      var falta = objetivo - x, tope = (teclas.izq || teclas.der ? VELX : 2400) * dt;
+      var dx = Math.max(-tope, Math.min(tope, teclas.izq || teclas.der ? falta : falta * (1 - Math.exp(-35 * dt))));
       if (Math.abs(dx) > 0.4) mira = dx < 0 ? -1 : 1;
       x += dx;
       if (teclas.izq || teclas.der) objetivo = x;
@@ -5231,20 +5233,21 @@ img.foto, video.foto, img.noticia-img { cursor: zoom-in; }
         g.textAlign = 'center';
       }
       if (estado === 'jugando' && cartel > 0) { g.globalAlpha = Math.min(1, cartel * 1.6); letrero(g, ['Bajo tierra', 'El campamento', 'El cielo', '¡Las estrellas!'][zona], 96, 28, '#ffe9a8'); g.globalAlpha = 1; }
-      if (estado === 'listo') { letrero(g, 'Toca para empezar', H * 0.36, 27); letrero(g, 'Arrastra el dedo ← →', H * 0.36 + 32, 18); }
+      if (estado === 'listo') { letrero(g, 'Toca para empezar', H * 0.36, 27); letrero(g, 'Kiocol sigue a tu dedo ← →', H * 0.36 + 32, 18); }
       if (estado === 'fin') { letrero(g, '¡Te has caído!', H * 0.4, 30); letrero(g, metros + ' m + ' + galletas + (galletas === 1 ? ' galleta' : ' galletas') + ' = ' + puntos() + ' puntos', H * 0.4 + 34, 19, '#ffe9a8'); letrero(g, 'Toca para reintentar', H * 0.4 + 68, 20); }
       if (estado === 'ganado') { letrero(g, '¡' + META + ' metros!', H * 0.38, 38, '#ffe9a8'); letrero(g, '¡Has cruzado las estrellas!', H * 0.38 + 34, 20); }
     }
-    // ---- Controles: arrastrar el dedo (o el ratón) y flechas. Si sale por un lado, aparece por el otro ----
-    var dedo = null, dedoX = 0;
+    // ---- Controles: Kiocol va justo donde está el dedo (o el ratón). Con las flechas, si sale por un lado aparece por el otro ----
+    var dedo = null;
+    function xDe(e) { var b = lienzo.getBoundingClientRect(); return Math.max(8, Math.min(W - 8, (e.clientX - b.left) * W / b.width)); }
     function tocarInicio() { if (estado === 'listo' || (estado === 'fin' && Date.now() - finEn > 400)) empezar(); }
     lienzo.addEventListener('pointerdown', function (e) {
       e.preventDefault(); lienzo.focus({ preventScroll: true }); tocarInicio();
-      dedo = e.pointerId; dedoX = e.clientX; objetivo = x; try { lienzo.setPointerCapture(e.pointerId); } catch (er) {}
+      dedo = e.pointerId; x = mod(x, W); objetivo = xDe(e); try { lienzo.setPointerCapture(e.pointerId); } catch (er) {}
     });
     lienzo.addEventListener('pointermove', function (e) {
-      if (dedo !== e.pointerId || estado !== 'jugando') return;
-      objetivo += (e.clientX - dedoX) * W / (lienzo.clientWidth || W) * 1.5; dedoX = e.clientX;
+      if (estado !== 'jugando' || (dedo !== e.pointerId && e.pointerType !== 'mouse')) return;
+      x = mod(x, W); objetivo = xDe(e);
     });
     function soltar(e) { if (dedo === e.pointerId) { dedo = null; objetivo = x; } }
     lienzo.addEventListener('pointerup', soltar); lienzo.addEventListener('pointercancel', soltar);
