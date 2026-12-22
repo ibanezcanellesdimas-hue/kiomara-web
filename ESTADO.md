@@ -1,6 +1,6 @@
 # Estado de la web — Grupo Scout Kiomara
 
-Última actualización: 19/12/2026 (desde el Mac).
+Última actualización: 22/12/2026 (desde el Mac).
 
 **Desde el 17/12/2026 la web se lleva solo desde el Mac.** No trabajar en ella desde el PC.
 
@@ -20,6 +20,7 @@ Web del Grupo Scout Kiomara (https://gskiomara.es): un único `index.html` en Gi
 - 12/12/2026: minijuego nuevo Caracol volador (el tipo Flappy Bird) con 15 troncos en vez de 10; probado primero en el artefacto.
 - 17/12/2026: primera sesión en el Mac. Carpeta completa y al día con GitHub; `git`, `git fetch` y `git pull` funcionan. `git push` no: no hay sesión de GitHub guardada.
 - 19/12/2026: minijuego nuevo Salta, Kiocol (estilo Sky Jump), con la meta en 200 m.
+- 22/12/2026: noticias para varias ramas a la vez (formulario de administradores). Revisión de seguridad del cambio: sin claves en el código, RLS activa en las tres tablas, una cuenta normal no puede publicar (probado y rechazado) y el texto de las noticias no se ejecuta como código.
 
 ## Decisiones
 - La web se lleva solo desde el Mac (17/12/2026).
@@ -45,4 +46,8 @@ _(Escrita el 19/12/2026 desde el Mac. Reescríbela al terminar algo.)_
 - ChatGPT no lo ha revisado (agotado hasta el domingo 20/12/2026 a las 12:59).
 - Tras publicarlo, el usuario avisó de que Kiocol no seguía bien al dedo. Arreglado (ahora va justo debajo del dedo) y publicado en la web y en el artefacto con su visto bueno. No se tocó `SEMANA`: nadie pierde cromos, sobres ni récords.
 - Comentó que en Pou se juega inclinando el móvil. Propuesto, sin hacer: un botón opcional «Jugar inclinando» (en iPhone pide permiso; en el artefacto no funciona, solo se puede probar en la web).
-- Siguiente: decidir lo de inclinar y hacer los dos tops.
+- 22/12: pidió que los administradores puedan poner una noticia para varias ramas a la vez, viéndolo antes. «Para quién» pasa de desplegable a botones; se guarda en la misma columna `rama`, separado por comas (sin cambios en Supabase). Probado crear y editar en una copia y puesto en el artefacto.
+- Lo de inclinar el móvil y los dos tops quedan aparcados: dijo que ya está bien así.
+- Publicado en la web con su visto bueno y quitado el modo de prueba del artefacto. ChatGPT lo revisó: propuso no volver a «Todo el grupo» al desmarcar todo; se descartó porque el formulario avisa de dónde saldrá.
+- Mejora posible, sin hacer: poner límite de tamaño y tipo a las fotos de noticias en Supabase (solo suben administradores).
+- Siguiente: lo que pida el usuario.

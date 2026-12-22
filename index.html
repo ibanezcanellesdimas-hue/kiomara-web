@@ -1059,6 +1059,15 @@ html, body, [data-view] { overflow-x: clip; }
 .na-form input[type=text], .na-form input[type=date], .na-form select, .na-form textarea { font: inherit; font-weight: 400; padding: 10px 12px; border: 2px solid var(--line); border-radius: 12px; width: 100%; background: #fbfbf7; }
 .na-form textarea { resize: vertical; }
 .na-check { display: flex; gap: 8px; align-items: center; font-weight: 700; color: var(--marino); }
+.na-ramas { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; gap: 8px; }
+.na-ramas legend { padding: 0; margin-bottom: 8px; font-weight: 700; color: var(--marino); }
+.na-ramas-lista { display: flex; flex-wrap: wrap; gap: 8px; }
+.na-rama { font: 700 1rem var(--f-display); min-height: 44px; padding: 8px 16px; border: 2px solid var(--line); border-radius: 999px; background: #fbfbf7; color: var(--marino); cursor: pointer; }
+.na-rama:hover { border-color: var(--marino); }
+.na-rama[aria-pressed="true"] { background: var(--marino); border-color: var(--marino); color: #fff; }
+.na-rama[aria-pressed="true"]::before { content: "✓ "; }
+.na-rama:focus-visible { outline: 3px solid var(--oliva); outline-offset: 2px; }
+.na-ramas-sale { margin: 0; font-size: 0.95rem; color: var(--muted); text-align: left; }
 .na-foto { display: flex; gap: 12px; align-items: center; }
 .na-foto img { width: 140px; aspect-ratio: 16/9; object-fit: cover; border-radius: 8px; }
 .na-acciones { margin-top: 12px; }
@@ -5833,7 +5842,31 @@ img.foto, video.foto, img.noticia-img { cursor: zoom-in; }
     function fila(txt, campoEl) { var l = el('label', 'mjt-campo'); l.appendChild(el('span', '', txt)); l.appendChild(campoEl); f.appendChild(l); return campoEl; }
     var hoyIso = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
     var iF = el('input'); iF.type = 'date'; iF.value = (n && n._iso) || hoyIso; fila('Fecha', iF);
-    var iR = el('select'); RAMAS_NOTICIA.forEach(function (r) { var o = el('option', '', r[1]); o.value = r[0]; iR.appendChild(o); }); iR.value = (n && n.rama) || 'todas'; fila('Para quién', iR);
+    // Para quién: se pueden marcar varias ramas (se guardan separadas por comas). "Todo el grupo" va solo
+    var elegidas = ((n && n.rama) || 'todas').toLowerCase().split(/[\s,;]+/).filter(function (k) { return RAMAS_NOTICIA.some(function (r) { return r[0] === k; }); });
+    if (!elegidas.length || elegidas.indexOf('todas') >= 0) elegidas = ['todas'];
+    var cR = el('fieldset', 'na-ramas'); cR.appendChild(el('legend', '', 'Para quién (puedes marcar varias)'));
+    var bR = el('div', 'na-ramas-lista'), sale = el('p', 'na-ramas-sale'); sale.setAttribute('aria-live', 'polite');
+    function pintarRamas() {
+      [].forEach.call(bR.children, function (b) { b.setAttribute('aria-pressed', elegidas.indexOf(b.dataset.r) >= 0 ? 'true' : 'false'); });
+      var noms = RAMAS_NOTICIA.filter(function (r) { return elegidas.indexOf(r[0]) >= 0; }).map(function (r) { return r[1]; });
+      sale.textContent = elegidas[0] === 'todas' ? 'Saldrá en Noticias y en la página de todas las ramas.' : 'Saldrá en Noticias y en la página de: ' + noms.join(', ') + '.';
+    }
+    RAMAS_NOTICIA.forEach(function (r) {
+      var b = el('button', 'na-rama', r[1]); b.type = 'button'; b.dataset.r = r[0];
+      b.addEventListener('click', function () {
+        var i = elegidas.indexOf(r[0]);
+        if (r[0] === 'todas') elegidas = ['todas'];
+        else {
+          if (i >= 0) elegidas.splice(i, 1); else elegidas.push(r[0]);
+          elegidas = elegidas.filter(function (k) { return k !== 'todas'; });
+          if (!elegidas.length) elegidas = ['todas'];
+        }
+        pintarRamas();
+      });
+      bR.appendChild(b);
+    });
+    cR.appendChild(bR); cR.appendChild(sale); f.appendChild(cR); pintarRamas();
     var iT = el('input'); iT.type = 'text'; iT.maxLength = 140; iT.value = (n && n.titulo) || ''; fila('Título', iT);
     var iS = el('textarea'); iS.rows = 2; iS.value = (n && n.resumen) || ''; fila('Resumen (lo que se ve en la tarjeta)', iS);
     var iX = el('textarea'); iX.rows = 6; iX.value = (n && n.texto) || ''; fila('Texto completo (opcional; deja una línea en blanco entre párrafos)', iX);
@@ -5861,7 +5894,7 @@ img.foto, video.foto, img.noticia-img { cursor: zoom-in; }
         });
       }) : Promise.resolve(quitarFoto ? '' : fotoActual);
       subir.then(function (urlFoto) {
-        var datos = { fecha: iF.value || hoyIso, rama: iR.value, titulo: iT.value.trim(), resumen: iS.value.trim(), texto: iX.value.trim(), imagen: urlFoto || '', destacada: iD.checked };
+        var datos = { fecha: iF.value || hoyIso, rama: RAMAS_NOTICIA.map(function (r) { return r[0]; }).filter(function (k) { return elegidas.indexOf(k) >= 0; }).join(','), titulo: iT.value.trim(), resumen: iS.value.trim(), texto: iX.value.trim(), imagen: urlFoto || '', destacada: iD.checked };
         return n ? sb.from('noticias').update(datos).eq('id', n.id) : sb.from('noticias').insert(datos);
       }).then(function (r) {
         ok.disabled = false;
