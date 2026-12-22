@@ -1,6 +1,6 @@
 # Estado de la web — Grupo Scout Kiomara
 
-Última actualización: 22/12/2026 (desde el Mac).
+Última actualización: 23/12/2026 (desde el Mac).
 
 **Desde el 17/12/2026 la web se lleva solo desde el Mac.** No trabajar en ella desde el PC.
 
@@ -21,6 +21,7 @@ Web del Grupo Scout Kiomara (https://gskiomara.es): un único `index.html` en Gi
 - 17/12/2026: primera sesión en el Mac. Carpeta completa y al día con GitHub; `git`, `git fetch` y `git pull` funcionan. `git push` no: no hay sesión de GitHub guardada.
 - 19/12/2026: minijuego nuevo Salta, Kiocol (estilo Sky Jump), con la meta en 200 m.
 - 22/12/2026: noticias para varias ramas a la vez (formulario de administradores). Revisión de seguridad del cambio: sin claves en el código, RLS activa en las tres tablas, una cuenta normal no puede publicar (probado y rechazado) y el texto de las noticias no se ejecuta como código.
+- 23/12/2026: fecha de lo que se anuncia en las noticias («¿Cuándo es?» y «Hasta», opcionales). Columnas nuevas `evento` y `evento_fin` en la tabla `noticias` de Supabase. Comprobado que un administrador puede guardarlas y una cuenta normal no.
 
 ## Decisiones
 - La web se lleva solo desde el Mac (17/12/2026).
@@ -50,4 +51,6 @@ _(Escrita el 19/12/2026 desde el Mac. Reescríbela al terminar algo.)_
 - Lo de inclinar el móvil y los dos tops quedan aparcados: dijo que ya está bien así.
 - Publicado en la web con su visto bueno y quitado el modo de prueba del artefacto. ChatGPT lo revisó: propuso no volver a «Todo el grupo» al desmarcar todo; se descartó porque el formulario avisa de dónde saldrá.
 - Mejora posible, sin hacer: poner límite de tamaño y tipo a las fotos de noticias en Supabase (solo suben administradores).
+- Después vio que las noticias solo tenían fecha de publicación. Se añade la fecha de lo que se anuncia (un día o varios), sin hora ni lugar porque no los quiso. Sale arriba de la noticia en una línea discreta, solo con número y mes (pidió que no fuera una franja de color ni llevara el día de la semana), en gris con «Ya ha pasado» cuando termina, y la de publicación queda en pequeño. Probado en una copia y puesto en el artefacto.
+- El texto quedó en «El 16 de enero» o «Del 23 al 24 de enero». Publicado con su visto bueno y quitado el modo de prueba del artefacto. ChatGPT lo revisó: solo avisó de que «Ya ha pasado» no cambia en una página que se queda abierta a medianoche; se descartó porque se arregla al recargar.
 - Siguiente: lo que pida el usuario.
