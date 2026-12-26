@@ -3039,7 +3039,7 @@ img.foto, video.foto, img.noticia-img { cursor: zoom-in; }
                   <li>Cada semana hay un minijuego nuevo. Ahora es <b>Baja, Kiocol</b>: Kiocol baja la montaña con su tabla de snowboard; desliza el dedo por la pantalla del juego y Kiocol irá donde lo pongas (en el ordenador, con el ratón o las flechas). Esquiva los pinos, las rocas, los muñecos y las bolas de nieve. Una avalancha te persigue: aléjala pasando entre los banderines y saltando en las rampas. En el hielo resbalas y de noche solo ves lo que alumbra la linterna. Para ganar tienes que bajar 1000 metros y llevar 30 galletas; si te faltan, sigues bajando hasta tenerlas. Cada galleta suma 5 puntos a tu récord, cada puerta de banderines 10 y cada salto 15. Si te chocas, vuelves a empezar.</li>
                   <li>Si lo resuelves, ganas un <b>sobre con 4 cromos</b>.</li>
                   <li>Además, cada día puedes abrir gratis el <b>sobre diario</b>, con 1 cromo.</li>
-                  <li>Los cromos no se repiten. Mientras dura una <b>edición limitada</b><span id="mj-edicion-ahora"></span>, cada cromo del sobre tiene un 15 % de ser de esa edición. Si no, probabilidad de cada rareza: legendaria 1 %, épica 9 %, rara 20 % y común 70 %.</li>
+                  <li>Los cromos no se repiten. Mientras dura una <b>edición limitada</b><span id="mj-edicion-ahora"></span>, cada cromo del sobre tiene un 15 % de ser de esa edición. Si no, probabilidad de cada rareza: legendaria 1 %, épica 9 %, rara 25 % y común 65 %.</li>
                   <li>Tus cromos se guardan en tu cuenta.</li>
                 </ul>
               </div>
@@ -3886,7 +3886,7 @@ img.foto, video.foto, img.noticia-img { cursor: zoom-in; }
   function comprobar(r, resp) { return Promise.resolve({ data: comprobarLocal(r, resp) }); }
   function intentosTexto(n) { return n === 1 ? 'Te queda 1 intento' : 'Te quedan ' + n + ' intentos'; }
   // Cromos que pueden tocar al resolver el minijuego. Probabilidad de cada rareza:
-  var PROB_RAREZA = { legendaria: 1, epico: 9, raro: 20, comun: 70 };
+  var PROB_RAREZA = { legendaria: 1, epico: 9, raro: 25, comun: 65 };
   var NOMBRE_RAREZA = { legendaria: 'Legendaria', epico: 'Épico', raro: 'Raro', comun: 'Común', limitada: 'Edición limitada' };
   // Ediciones limitadas: salen desde "desde" (si la tiene) hasta "hasta" (incluidas). "prob" = % de que un cromo del sobre sea de la edición.
   var EDICIONES = {

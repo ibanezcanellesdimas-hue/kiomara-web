@@ -57,4 +57,5 @@ _(Escrita el 19/12/2026 desde el Mac. Reescríbela al terminar algo.)_
 - 26/12: minijuego de snowboard «Baja, Kiocol», mucho más difícil que el anterior a petición suya: 1000 metros y 30 galletas para ganar, avalancha que persigue (la alejan las puertas y las rampas), hielo, bolas de nieve y noche con linterna. Objetos dibujados por ChatGPT; Kiocol es el dibujo original con gorro de Navidad, gafas y tabla encima, porque pidió cuidar los ojos (van en la punta de los cuernos).
 - Un robot de prueba gana unas 2 de cada 3 partidas jugando muy fino, 1 de cada 3 normal y casi ninguna a lo loco. Dura alrededor de un minuto. Falta probarlo en un móvil de verdad.
 - Lo probó en el artefacto y pidió subirlo tal cual. Publicado en la web. Después pidió publicar también el arreglo de los saltos de línea de las noticias, y se hizo.
+- Pidió bajar un 5 % los cromos comunes y subírselo a los raros: común 65 %, raro 25 %, épico 9 %, legendario 1 % (`PROB_RAREZA` y el texto de la ayuda). Publicado en la web y en el artefacto.
 - Siguiente: lo que pida el usuario.
