@@ -749,11 +749,11 @@ html, body, [data-view] { overflow-x: clip; }
 .noticia-evento small::before { content: " · "; }
 .noticia-evento--pasado, .noticia-evento--pasado svg { color: var(--muted); }
 .noticia-publicada { margin: 4px 0 0; font-size: 0.85rem; color: var(--muted); text-align: left; }
-.noticia-resumen { color: var(--muted); }
+.noticia-resumen { color: var(--muted); white-space: pre-line; }
 .noticia-enlace { font-weight: 700; font-size: 0.95rem; text-decoration: none; }
 .noticia-enlace:hover { text-decoration: underline; }
 .noticia-mas summary { cursor: pointer; font-weight: 700; color: var(--marino); padding-top: 4px; }
-.noticia-texto { display: grid; gap: 10px; padding-top: 10px; }
+.noticia-texto { display: grid; gap: 10px; padding-top: 10px; white-space: pre-line; }
 .noticias-vacio { color: var(--muted); }
 .noticias-cabecera { display: flex; flex-wrap: wrap; gap: 16px; align-items: end; justify-content: space-between; }
 @media (max-width: 920px) { .noticias-grid { grid-template-columns: 1fr 1fr; } }
