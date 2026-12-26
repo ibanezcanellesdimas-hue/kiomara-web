@@ -3036,7 +3036,7 @@ img.foto, video.foto, img.noticia-img { cursor: zoom-in; }
               <div class="mj-ayuda-caja">
                 <h3>Cómo se juega</h3>
                 <ul>
-                  <li>Cada semana hay un minijuego nuevo. Ahora es <b>Salta, Kiocol</b>: Kiocol salta solo; desliza el dedo por la pantalla del juego y Kiocol irá justo donde lo pongas (en el ordenador, con el ratón o las flechas). Las plataformas agrietadas se rompen al pisarlas. Llega a 200 metros para ganar; cada galleta suma 5 puntos a tu récord. Si te caes, vuelves a empezar.</li>
+                  <li>Cada semana hay un minijuego nuevo. Ahora es <b>Baja, Kiocol</b>: Kiocol baja la montaña con su tabla de snowboard; desliza el dedo por la pantalla del juego y Kiocol irá donde lo pongas (en el ordenador, con el ratón o las flechas). Esquiva los pinos, las rocas, los muñecos y las bolas de nieve. Una avalancha te persigue: aléjala pasando entre los banderines y saltando en las rampas. En el hielo resbalas y de noche solo ves lo que alumbra la linterna. Para ganar tienes que bajar 1000 metros y llevar 30 galletas; si te faltan, sigues bajando hasta tenerlas. Cada galleta suma 5 puntos a tu récord, cada puerta de banderines 10 y cada salto 15. Si te chocas, vuelves a empezar.</li>
                   <li>Si lo resuelves, ganas un <b>sobre con 4 cromos</b>.</li>
                   <li>Además, cada día puedes abrir gratis el <b>sobre diario</b>, con 1 cromo.</li>
                   <li>Los cromos no se repiten. Mientras dura una <b>edición limitada</b><span id="mj-edicion-ahora"></span>, cada cromo del sobre tiene un 15 % de ser de esa edición. Si no, probabilidad de cada rareza: legendaria 1 %, épica 9 %, rara 20 % y común 70 %.</li>
@@ -3784,7 +3784,7 @@ img.foto, video.foto, img.noticia-img { cursor: zoom-in; }
   // Retos del minijuego. Los cromos y los intentos se guardan en el navegador de cada persona.
   // La respuesta no está escrita: solo su "huella" (se calcula con limpiarRespuesta + huella).
   var RETOS_LOCALES = [
-    { id: 14, tipo: 'Salta, Kiocol', titulo: 'Salta, Kiocol', meta: 200, orden: 1 }
+    { id: 15, tipo: 'Baja, Kiocol', titulo: 'Baja, Kiocol', meta: 1000, galletas: 30, orden: 1 }
   ];
   function limpiarRespuesta(t) {
     return (t || '').trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/^(el|la|los|las|un|una|unos|unas)\s+/, '').replace(/[^a-z0-9ñ]/g, '');
@@ -3798,7 +3798,7 @@ img.foto, video.foto, img.noticia-img { cursor: zoom-in; }
   }
   // Cambiar el número reinicia los cromos e intentos de todo el mundo
   // SEMANA: súbelo en 1 para empezar un minijuego nuevo. Los cromos se guardan aparte y no se pierden.
-  var SEMANA = 31;
+  var SEMANA = 32;
   var GUARDADO = 'kiomara-minijuego-semana-' + SEMANA, GUARDADO_CROMOS = 'kiomara-cromos-5', GUARDADO_DIARIO = 'kiomara-sobre-diario-5';
   var GUARDADOS_ANTERIORES = [];
   // Al cambiar de número se reinicia el minijuego, pero se conservan los cromos de la versión anterior
@@ -4401,6 +4401,7 @@ img.foto, video.foto, img.noticia-img { cursor: zoom-in; }
       if (r.tipo === 'Wordle') { pintarWordle(r, art, bDice); mjRetos.appendChild(art); return; }
       if (r.tipo === 'Laberinto') { pintarLaberinto(r, art, bDice); mjRetos.appendChild(art); return; }
       if (r.tipo === 'Caracol volador') { pintarVolador(r, art, bDice); mjRetos.appendChild(art); return; }
+      if (r.tipo === 'Baja, Kiocol') { pintarNieve(r, art, bDice); mjRetos.appendChild(art); return; }
       if (r.tipo === 'Salta, Kiocol') { pintarSalta(r, art, bDice); mjRetos.appendChild(art); return; }
       if (r.tipo === 'Rastro') { pintarRastro(r, art, bDice); mjRetos.appendChild(art); return; }
       if (r.tipo === 'Pilla a Kiocol') { pintarTopo(r, art, bDice); mjRetos.appendChild(art); return; }
@@ -5294,6 +5295,251 @@ img.foto, video.foto, img.noticia-img { cursor: zoom-in; }
     lienzo.addEventListener('keyup', function (e) { if (e.key === 'ArrowLeft') teclas.izq = false; if (e.key === 'ArrowRight') teclas.der = false; });
     lienzo.addEventListener('blur', function () { teclas = {}; });
     reiniciar(); bicho.onload = function () { if (estado !== 'jugando') dibujar(); }; bucle();
+    window.addEventListener('resize', function () { if (document.body.contains(art) && estado !== 'jugando') dibujar(); });
+    window.addEventListener('hashchange', function () { if (document.body.contains(art) && !art.closest('[hidden]') && estado !== 'jugando') bucle(); });
+  }
+  // ---- Baja, Kiocol: snowboard cuesta abajo. Esquiva los obstáculos, junta NG galletas y llega a la cabaña (META metros) para ganar el sobre ----
+  // La avalancha persigue a Kiocol: las puertas y los saltos la alejan. El hielo hace resbalar y de noche solo se ve lo que alumbra la linterna.
+  // Zonas: bosque, tormenta (desde 1/3) y noche (desde 2/3). Puntos = metros + 5 por galleta + 10 por puerta + 15 por salto.
+  function pintarNieve(r, art, bDice) {
+    var META = r.meta || 1000, NG = r.galletas || 30, W = 360, H = 520, M = 20, KY = 165, PTS = { galleta: 5, puerta: 10, salto: 15 };
+    var LETRA = '"Bricolage Grotesque", sans-serif', AIRE = 0.95;
+    var datos = wordle[r.id] || (wordle[r.id] = {}), hecho = !!conseguidos[r.id];
+    art.classList.add('reto--laberinto', 'reto--volador');
+    art.appendChild(el('p', 'wordle-intro', 'Baja ' + META + ' metros con ' + NG + ' galletas y sin que te pille la avalancha. ¡Las puertas y las rampas la alejan!'));
+    var lienzo = el('canvas', 'volador salta'); lienzo.tabIndex = 0;
+    lienzo.setAttribute('role', 'application'); lienzo.setAttribute('aria-label', 'Juego Baja, Kiocol. Kiocol baja solo con su tabla: muévelo con las flechas izquierda y derecha o arrastrando el dedo para esquivar los obstáculos');
+    art.appendChild(lienzo);
+    var marcador = el('p', 'laberinto-tiempo');
+    var est = el('p', 'reto-estado'); est.setAttribute('role', 'status');
+    art.appendChild(marcador); art.appendChild(est);
+    function pintarRecord() { marcador.textContent = 'Récord: ' + (datos.mejor || 0) + ' puntos'; }
+    pintarRecord();
+    if (hecho) { est.className = 'reto-estado bien'; est.textContent = '¡Resuelto! Ya has ganado el sobre de esta semana. Puedes seguir jugando para batir tu récord.'; bDice.textContent = '¡Qué bajada!'; }
+    else bDice.textContent = '¡A la nieve!';
+    // Dibujos: ancho al que se pinta cada uno y radio con el que se choca
+    var DIB = { kiocol: ['kiocol-snow', 74], pino: ['nieve-pino', 62, 15], roca: ['nieve-roca', 52, 20], muneco: ['nieve-muneco', 46, 16], roja: ['nieve-bandera-roja', 34], azul: ['nieve-bandera-azul', 34], cabana: ['nieve-cabana', 190] }, IMG = {};
+    var foto = art.querySelector('.reto-bicho img'); if (foto) foto.src = 'kiocol-snow.webp';
+    var estado = 'listo', x, vx, y, cam, vel, aire, hielo, alud, llegada, causa, metros, extra, galletas, cosas, fila, camino, huellas, avisos, zona, cartel, reloj, golpe, objetivo, finEn = 0, ultimo = 0, anima = null, teclas = {};
+    function azar(n) { var s = Math.sin(n * 127.1 + 11.7) * 43758.5453; return s - Math.floor(s); }
+    function puntos() { return metros + extra; }
+    function reiniciar() {
+      x = objetivo = W / 2; vx = 0; y = 0; cam = -KY; vel = 170; aire = hielo = 0; alud = 300; llegada = 0; causa = ''; metros = extra = galletas = 0; cosas = []; fila = { y: 330, n: 0 }; camino = W / 2; huellas = []; avisos = []; zona = -1; cartel = 0; golpe = 0; reloj = 0;
+      crecer();
+    }
+    // Añade filas de obstáculos por abajo. Siempre queda un camino libre, que se va moviendo poco a poco
+    function crecer() {
+      while (fila.y < y + H + 200) {
+        var d = Math.min(1, fila.y / M / META), largo = fila.y / M, n = fila.n++, hueco = 66 - d * 16;
+        if (llegada) return;
+        if (!hecho && largo > META - 14 && galletas >= NG) { llegada = fila.y + 280; return; }
+        camino = Math.max(62, Math.min(W - 62, camino + (Math.random() * 2 - 1) * (66 + d * 34)));
+        if (n % 9 === 5) { // puerta de banderines
+          cosas.push({ t: 'puerta', x: camino, y: fila.y, a: 46, c: n % 2 ? 'roja' : 'azul' });
+        } else if (n % 13 === 10) { // rampa
+          cosas.push({ t: 'rampa', x: camino, y: fila.y });
+        } else {
+          var cuantos = 1 + (Math.random() < 0.45 + d * 0.4 ? 1 : 0) + (Math.random() < d * 0.5 ? 1 : 0), puestos = [];
+          for (var i = 0, k = 0; i < cuantos && k < 14; k++) {
+            var ox = 16 + Math.random() * (W - 32), s = Math.random(), t = s < 0.5 ? 'pino' : s < 0.78 ? 'roca' : 'muneco';
+            if (Math.abs(ox - camino) < hueco || puestos.some(function (p) { return Math.abs(p - ox) < 46; })) continue;
+            puestos.push(ox); cosas.push({ t: t, x: ox, y: fila.y + Math.random() * 26 - 13 }); i++;
+          }
+          // Bola de nieve que rueda de lado a lado, sin meterse en el camino libre
+          if (largo > META * 0.2 && Math.random() < 0.2 + d * 0.25) {
+            var izq = camino > W / 2, lim = izq ? [18, camino - hueco] : [camino + hueco, W - 18];
+            if (lim[1] - lim[0] > 50) cosas.push({ t: 'bola', x: (lim[0] + lim[1]) / 2, y: fila.y + 48, lim: lim, vx: 70 + d * 50 });
+          }
+          // Las galletas quedan a un lado del camino, cerca de los obstáculos
+          if (Math.random() < 0.5) cosas.push({ t: 'galleta', x: Math.max(24, Math.min(W - 24, camino + (Math.random() < 0.5 ? -1 : 1) * (14 + Math.random() * 30))), y: fila.y });
+          if (largo > 120 && Math.random() < 0.16 + d * 0.12) cosas.push({ t: 'hielo', x: 50 + Math.random() * (W - 100), y: fila.y - 58 });
+        }
+        fila.y += 114 + d * 72 + Math.random() * 26;
+      }
+    }
+    function empezar() {
+      if (!document.body.contains(art)) return;
+      reiniciar(); estado = 'jugando'; ultimo = 0; est.className = 'reto-estado' + (hecho ? ' bien' : ''); if (!hecho) est.textContent = ''; bDice.textContent = '¡Allá voy!'; bucle();
+    }
+    function guardarRecord() { if (puntos() > (datos.mejor || 0)) { datos.mejor = puntos(); guardarLocal(); } pintarRecord(); }
+    function fin() {
+      estado = 'fin'; golpe = causa ? 0 : 1; finEn = Date.now(); guardarRecord();
+      bDice.textContent = metros >= META / 2 ? '¡Casi lo tienes!' : ['¡Ay, qué golpe!', '¡Otra vez!', '¡Tú puedes!'][Math.floor(Math.random() * 3)];
+      if (!hecho) { est.className = 'reto-estado mal'; est.textContent = 'Has bajado ' + metros + ' m con ' + galletas + (galletas === 1 ? ' galleta' : ' galletas') + '. Necesitas ' + META + ' m y ' + NG + ' galletas.'; }
+      dibujar();
+    }
+    function ganar() {
+      estado = 'ganado'; finEn = Date.now() + 1500; hecho = true; conseguidos[r.id] = true; guardarRecord();
+      var premio = abrirSobre(); guardarLocal();
+      art.classList.add('acierto'); bDice.textContent = '¡Qué bajada!';
+      est.className = 'reto-estado bien'; est.textContent = premio.length ? '¡Lo has conseguido! Abre tu sobre de cromos.' : '¡Lo has conseguido! Ya tienes todos los cromos.';
+      dibujar(); confeti(art);
+      setTimeout(function () { mostrarPremio(premio); }, calmaJuego ? 0 : 1500);
+    }
+    function sumar(que, cx, cy) { extra += PTS[que]; avisos.push({ x: cx, y: cy, vida: 1, n: PTS[que] }); }
+    function paso(dt) {
+      reloj += dt; cartel = Math.max(0, cartel - dt);
+      var d = Math.min(1, metros / META), mas = Math.min(1, Math.max(0, metros - META) / META);
+      vel += (225 + d * 255 + mas * 90 - vel) * Math.min(1, dt * 2);
+      var tecla = teclas.izq ? -1 : teclas.der ? 1 : 0, antesX = x, antesY = y;
+      if (tecla) { x += tecla * (270 + d * 110) * (hielo > 0 ? 0.45 : 1) * dt; objetivo = x; }
+      else { var falta = objetivo - x, tope = 1500 * dt; x += Math.max(-tope, Math.min(tope, falta * (1 - Math.exp(-(hielo > 0 ? 3.5 : 24) * dt)))); }
+      x = Math.max(16, Math.min(W - 16, x)); if (tecla) objetivo = x;
+      vx += ((x - antesX) / dt - vx) * Math.min(1, dt * 12);
+      y += vel * dt; cam = y - KY;
+      hielo = Math.max(0, hielo - dt);
+      // La avalancha gana terreno, cada vez más deprisa
+      alud -= (26 + d * 16 + mas * 10) * dt; if (alud < 28) { causa = 'alud'; fin(); return; }
+      if (aire > 0) { aire = Math.max(0, aire - dt); if (!aire) { sumar('salto', x, y - 60); alud = Math.min(300, alud + 70); } }
+      else { huellas.push([x, y]); if (huellas.length > 70) huellas.shift(); }
+      for (var i = 0; i < cosas.length; i++) {
+        var c = cosas[i], dx = Math.abs(x - c.x), dy = y - c.y;
+        if (c.vx) { c.x += c.vx * dt; if (c.x < c.lim[0]) { c.x = c.lim[0]; c.vx = Math.abs(c.vx); } if (c.x > c.lim[1]) { c.x = c.lim[1]; c.vx = -Math.abs(c.vx); } }
+        if (c.t === 'galleta') { if (!c.fuera && dx < 32 && Math.abs(dy) < 30) { c.fuera = true; galletas++; sumar('galleta', c.x, c.y - 24); } }
+        else if (c.t === 'puerta') { if (antesY < c.y && y >= c.y && dx < c.a) { c.bien = true; sumar('puerta', c.x, c.y - 30); alud = Math.min(300, alud + 95); } }
+        else if (c.t === 'rampa') { if (antesY < c.y && y >= c.y && dx < 36 && !aire) aire = AIRE; }
+        else if (c.t === 'hielo') { if (!aire && dx < 34 && Math.abs(dy) < 14) hielo = 0.6; }
+        else if (!aire) { var rad = c.t === 'bola' ? 15 : DIB[c.t][2]; if (dx < rad + 8 && Math.abs(dy) < rad * 0.5 + 4) { fin(); return; } }
+      }
+      avisos.forEach(function (a) { a.vida -= dt * 1.3; a.y += (vel - 40) * dt; }); avisos = avisos.filter(function (a) { return a.vida > 0; });
+      cosas = cosas.filter(function (c) { return c.y > cam - 90; });
+      metros = Math.floor(y / M);
+      var z = metros < META / 3 ? 0 : metros < META * 2 / 3 ? 1 : 2; if (z > zona) { zona = z; cartel = 1.8; }
+      crecer();
+      if (llegada && y >= llegada) ganar();
+    }
+    function bucle(t) {
+      cancelAnimationFrame(anima);
+      if (!document.body.contains(art) || art.closest('[hidden]')) { if (estado === 'jugando') { estado = 'listo'; reiniciar(); } return; }
+      if (t && ultimo) {
+        var dt = Math.max(0.001, Math.min(0.035, (t - ultimo) / 1000));
+        if (estado === 'jugando') { paso(dt); if (estado !== 'jugando') return; } else reloj += dt;
+      }
+      ultimo = t || 0; dibujar();
+      if (estado === 'jugando' || estado === 'listo') anima = requestAnimationFrame(bucle);
+    }
+    // ---- Dibujo ----
+    function disco(g, cx, cy, rad) { g.beginPath(); g.arc(cx, cy, rad, 0, 7); g.fill(); }
+    function sombra(g, cx, cy, a) { g.fillStyle = 'rgba(40,70,120,0.2)'; g.beginPath(); g.ellipse(cx, cy, a, a * 0.3, 0, 0, 7); g.fill(); }
+    function pon(g, que, cx, base) {
+      var im = IMG[que], an = DIB[que][1];
+      if (im.complete && im.naturalWidth) { var al = an * im.naturalHeight / im.naturalWidth; g.drawImage(im, cx - an / 2, base - al, an, al); }
+      else { g.fillStyle = '#4d6a52'; disco(g, cx, base - an / 3, an / 3); }
+    }
+    function mezcla(a, b, k) { return 'rgb(' + [0, 1, 2].map(function (i) { return Math.round(a[i] + (b[i] - a[i]) * k); }).join(',') + ')'; }
+    function noche() { return Math.max(0, Math.min(1, (metros / META - 0.62) / 0.1)); }
+    function tormenta() { return Math.max(0, Math.min(1, (metros / META - 0.3) / 0.08)) * (1 - noche() * 0.6); }
+    function suelo(g) {
+      var n = noche(), t = tormenta(), i, yy;
+      g.fillStyle = n ? mezcla([222, 231, 242], [122, 146, 196], n) : mezcla([246, 250, 255], [222, 231, 242], t); g.fillRect(0, cam, W, H);
+      // Ondulaciones y brillos de la nieve
+      g.lineWidth = 3; g.lineCap = 'round'; g.strokeStyle = n > 0.5 ? 'rgba(60,85,145,0.35)' : 'rgba(120,155,205,0.3)';
+      for (i = Math.floor(cam / 46) - 1; i < (cam + H) / 46 + 1; i++) { yy = i * 46; var ox = azar(i) * W, l = 26 + azar(i + 0.3) * 50; g.beginPath(); g.moveTo(ox - l, yy); g.quadraticCurveTo(ox, yy - 13, ox + l, yy); g.stroke(); }
+      if (huellas.length > 1) {
+        g.strokeStyle = n > 0.5 ? 'rgba(50,75,135,0.45)' : 'rgba(110,145,200,0.45)'; g.lineWidth = 9; g.lineJoin = 'round'; g.beginPath();
+        huellas.forEach(function (h, k) { if (!k || h[1] - huellas[k - 1][1] > 60) g.moveTo(h[0], h[1]); else g.lineTo(h[0], h[1]); }); g.stroke();
+      }
+      g.lineCap = 'butt';
+    }
+    function galleta(g, cx, cy) { g.fillStyle = '#7b4a20'; disco(g, cx, cy, 12); g.fillStyle = '#d99c58'; disco(g, cx, cy, 10.5); g.fillStyle = '#4c2a14'; [[-4, -4], [4, -2], [-1, 4], [5, 5], [-6, 2]].forEach(function (c) { disco(g, cx + c[0], cy + c[1], 1.9); }); }
+    function cosa(g, c) {
+      if (c.t === 'galleta') { if (!c.fuera) { sombra(g, c.x, c.y + 8, 11); galleta(g, c.x, c.y - 8 + (calmaJuego ? 0 : Math.sin(reloj * 4 + c.y) * 2)); } return; }
+      if (c.t === 'puerta') { [-1, 1].forEach(function (l) { sombra(g, c.x + l * c.a, c.y, 8); }); if (c.bien) { g.fillStyle = 'rgba(120,200,110,0.35)'; g.fillRect(c.x - c.a, c.y - 4, c.a * 2, 8); } pon(g, c.c, c.x - c.a + 13, c.y + 2); g.save(); g.translate(c.x + c.a - 13, c.y + 2); g.scale(-1, 1); pon(g, c.c, 0, 0); g.restore(); return; }
+      if (c.t === 'rampa') {
+        g.fillStyle = '#5f86c4'; g.beginPath(); g.moveTo(c.x - 34, c.y - 22); g.lineTo(c.x + 34, c.y - 22); g.lineTo(c.x + 40, c.y + 8); g.lineTo(c.x - 40, c.y + 8); g.closePath(); g.fill();
+        g.fillStyle = '#35588f'; g.fillRect(c.x - 40, c.y + 8, 80, 8);
+        g.strokeStyle = '#ffe9a8'; g.lineWidth = 4; g.lineJoin = 'round'; [-14, -3].forEach(function (q) { g.beginPath(); g.moveTo(c.x - 11, c.y + q); g.lineTo(c.x, c.y + q + 7); g.lineTo(c.x + 11, c.y + q); g.stroke(); }); return;
+      }
+      if (c.t === 'hielo') {
+        g.fillStyle = '#9fd4f2'; g.beginPath(); g.ellipse(c.x, c.y, 40, 17, 0, 0, 7); g.fill(); g.strokeStyle = '#5ba3cf'; g.lineWidth = 2; g.stroke();
+        g.strokeStyle = '#fff'; g.lineWidth = 3; g.lineCap = 'round'; g.beginPath(); g.moveTo(c.x - 20, c.y + 2); g.lineTo(c.x - 6, c.y - 7); g.moveTo(c.x + 2, c.y + 7); g.lineTo(c.x + 18, c.y - 4); g.stroke(); g.lineCap = 'butt'; return;
+      }
+      if (c.t === 'bola') {
+        sombra(g, c.x, c.y + 2, 18); g.fillStyle = '#fff'; disco(g, c.x, c.y - 14, 16); g.strokeStyle = '#6f8fc0'; g.lineWidth = 2.5; g.beginPath(); g.arc(c.x, c.y - 14, 16, 0, 7); g.stroke();
+        var gi = c.x / 14; g.beginPath(); g.arc(c.x, c.y - 14, 9, gi, gi + 1.7); g.stroke(); return;
+      }
+      sombra(g, c.x, c.y, DIB[c.t][1] * 0.42); pon(g, c.t, c.x, c.y + 4);
+    }
+    function kiocol(g) {
+      var k = aire > 0 ? 1 - aire / AIRE : 0, alto = aire > 0 ? Math.sin(k * Math.PI) : 0, bote = estado === 'listo' && !calmaJuego ? Math.sin(reloj * 3) * 2 : 0;
+      sombra(g, x, y + 2, 26 - alto * 8);
+      g.save(); g.translate(x, y - 26 - alto * 52 + bote); g.scale(1 + alto * 0.25, 1 + alto * 0.25);
+      g.rotate(estado === 'fin' ? 1.2 : aire > 0 && !calmaJuego ? k * Math.PI * 2 : Math.max(-0.38, Math.min(0.38, -vx / 900)));
+      pon(g, 'kiocol', 0, 32); g.restore();
+      if (golpe) { g.fillStyle = '#fff'; for (var i = 0; i < 9; i++) { var a = i * 0.7; disco(g, x + Math.cos(a) * 34, y - 14 + Math.sin(a) * 20, 4 + azar(i) * 6); } }
+    }
+    // De noche se ve lo que alumbra la linterna de Kiocol
+    function linterna(g) {
+      var n = noche(); if (!n || estado === 'ganado') return;
+      var luz = g.createRadialGradient(x, KY + 70, 70, x, KY + 70, 270); luz.addColorStop(0, 'rgba(10,16,48,0)'); luz.addColorStop(0.5, 'rgba(10,16,48,' + 0.3 * n + ')'); luz.addColorStop(1, 'rgba(10,16,48,' + 0.9 * n + ')');
+      g.fillStyle = luz; g.fillRect(0, 0, W, H);
+    }
+    function avalancha(g) {
+      var borde = KY - alud; if (estado === 'listo' || estado === 'ganado') return;
+      if (borde > -40) {
+        var t = calmaJuego ? 0 : reloj * 5;
+        [['#9db8dc', 12], ['#dbe7f6', 4], ['#ffffff', -6]].forEach(function (c, k) { g.fillStyle = c[0]; g.fillRect(0, -10, W, Math.max(0, borde + c[1])); for (var i = 0; i < 10; i++) disco(g, i * 40, borde + c[1] - 8 + Math.sin(t + i * 1.9 + k) * 5, 22 + azar(i + k * 10) * 9); });
+      }
+      if (estado === 'jugando' && alud < 130 && (calmaJuego || Math.sin(reloj * 9) > -0.4)) letrero(g, '¡Que viene la avalancha!', 66, 20, '#ffd0c8');
+    }
+    function nevar(g) {
+      var n = 26 + Math.round(tormenta() * 60), t = calmaJuego ? 0 : reloj;
+      g.fillStyle = noche() > 0.4 || tormenta() < 0.4 ? 'rgba(255,255,255,0.9)' : 'rgba(255,255,255,0.95)';
+      for (var i = 0; i < n; i++) { var sx = (azar(i) * W + t * (18 + tormenta() * 90) * (0.6 + azar(i + 5))) % W, sy = ((azar(i + 9) * H + t * 40 - cam * (0.5 + azar(i + 3) * 0.4)) % H + H) % H; disco(g, sx, sy, 1.2 + azar(i + 7) * 2); }
+    }
+    function letrero(g, t, ty, tam, color) { g.font = '800 ' + tam + 'px ' + LETRA; g.strokeText(t, W / 2, ty); g.fillStyle = color || '#fff'; g.fillText(t, W / 2, ty); }
+    function dibujar() {
+      var lado = lienzo.clientWidth || W, ppp = window.devicePixelRatio || 1, esc = lado / W;
+      if (lienzo.width !== Math.round(lado * ppp) || lienzo.height !== Math.round(lado * H / W * ppp)) { lienzo.width = Math.round(lado * ppp); lienzo.height = Math.round(lado * H / W * ppp); }
+      var g = lienzo.getContext('2d'); g.setTransform(ppp * esc, 0, 0, ppp * esc, 0, 0);
+      g.save(); g.translate(0, -cam); suelo(g);
+      // Llegada: la cabaña. Aparece cuando ya se llevan las galletas
+      var my = llegada;
+      if (my && my < cam + H + 260) {
+        for (var i = 0; i < 24; i++) { g.fillStyle = i % 2 ? '#1b2a4a' : '#fff'; g.fillRect(i * 15, my - 8, 15, 8); g.fillStyle = i % 2 ? '#fff' : '#1b2a4a'; g.fillRect(i * 15, my, 15, 8); }
+        var halo = g.createRadialGradient(W / 2, my + 190, 30, W / 2, my + 190, 150); halo.addColorStop(0, 'rgba(255,215,130,0.85)'); halo.addColorStop(1, 'rgba(255,215,130,0)'); g.fillStyle = halo; g.fillRect(0, my + 40, W, 300); pon(g, 'cabana', W / 2, my + 260);
+      }
+      var orden = cosas.slice().sort(function (a, b) { return a.y - b.y; }), puesto = false;
+      orden.forEach(function (c) { if (!puesto && c.y > y && !aire) { kiocol(g); puesto = true; } cosa(g, c); });
+      if (!puesto) kiocol(g);
+      g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.lineJoin = 'round'; g.strokeStyle = 'rgba(20,30,60,0.8)'; g.lineWidth = 5;
+      avisos.forEach(function (a) { g.globalAlpha = Math.max(0, Math.min(1, a.vida * 1.5)); g.font = '800 20px ' + LETRA; g.strokeText('+' + a.n, a.x, a.y); g.fillStyle = '#ffd98a'; g.fillText('+' + a.n, a.x, a.y); g.globalAlpha = 1; });
+      g.restore();
+      linterna(g); nevar(g); avalancha(g);
+      g.textAlign = 'center'; g.lineJoin = 'round'; g.strokeStyle = 'rgba(20,30,60,0.8)'; g.lineWidth = 5; g.fillStyle = '#fff';
+      if (estado !== 'listo') {
+        g.textAlign = 'left'; g.font = '800 30px ' + LETRA; g.strokeText(metros + ' m', 14, 38); g.fillText(metros + ' m', 14, 38);
+        g.textAlign = 'right'; g.font = '800 22px ' + LETRA; var cu = galletas + (hecho ? '' : ' / ' + NG); g.fillStyle = galletas >= NG ? '#b8f0a0' : '#fff'; g.strokeText(cu, W - 14, 35); g.fillText(cu, W - 14, 35);
+        galleta(g, W - 28 - g.measureText(cu).width, 27); g.textAlign = 'center';
+      }
+      if (estado === 'jugando' && cartel > 0) { g.globalAlpha = Math.min(1, cartel * 1.6); letrero(g, ['El bosque nevado', '¡Tormenta!', 'La bajada nocturna'][zona], 84, 27, '#ffe9a8'); g.globalAlpha = 1; }
+      if (estado === 'listo') { letrero(g, 'Toca para empezar', H * 0.5, 27); letrero(g, 'Kiocol sigue a tu dedo ← →', H * 0.5 + 32, 18); }
+      if (estado === 'jugando' && !hecho && metros >= META && !llegada) letrero(g, '¡Te faltan ' + (NG - galletas) + ' galletas!', H - 24, 22, '#ffd98a');
+      if (estado === 'fin') { letrero(g, causa ? '¡Te pilló la avalancha!' : '¡Te has chocado!', H * 0.52, 30); letrero(g, metros + ' m + ' + extra + ' extra = ' + puntos() + ' puntos', H * 0.52 + 34, 19, '#ffe9a8'); letrero(g, 'Toca para reintentar', H * 0.52 + 68, 20); }
+      if (estado === 'ganado') letrero(g, '¡Has llegado a la cabaña!', 72, 26, '#ffe9a8');
+    }
+    // ---- Controles: Kiocol va donde está el dedo (o el ratón), o con las flechas ----
+    var dedo = null;
+    function xDe(e) { var b = lienzo.getBoundingClientRect(); return Math.max(16, Math.min(W - 16, (e.clientX - b.left) * W / b.width)); }
+    function tocarInicio() { if (estado === 'listo' || ((estado === 'fin' || estado === 'ganado') && Date.now() - finEn > 400)) empezar(); }
+    lienzo.addEventListener('pointerdown', function (e) {
+      e.preventDefault(); lienzo.focus({ preventScroll: true }); tocarInicio();
+      dedo = e.pointerId; objetivo = xDe(e); try { lienzo.setPointerCapture(e.pointerId); } catch (er) {}
+    });
+    lienzo.addEventListener('pointermove', function (e) { if (estado === 'jugando' && (dedo === e.pointerId || e.pointerType === 'mouse')) objetivo = xDe(e); });
+    function soltar(e) { if (dedo === e.pointerId) { dedo = null; objetivo = x; } }
+    lienzo.addEventListener('pointerup', soltar); lienzo.addEventListener('pointercancel', soltar);
+    lienzo.addEventListener('keydown', function (e) {
+      var k = e.key === 'ArrowLeft' ? 'izq' : e.key === 'ArrowRight' ? 'der' : '';
+      if (!k && e.key !== ' ' && e.key !== 'Enter') return;
+      e.preventDefault(); if (k) { teclas.izq = teclas.der = false; teclas[k] = true; }
+      if (!e.repeat) tocarInicio();
+    });
+    lienzo.addEventListener('keyup', function (e) { if (e.key === 'ArrowLeft') teclas.izq = false; if (e.key === 'ArrowRight') teclas.der = false; });
+    lienzo.addEventListener('blur', function () { teclas = {}; });
+    reiniciar();
+    Object.keys(DIB).forEach(function (k) { var im = IMG[k] = new Image(); im.onload = function () { if (estado !== 'jugando') dibujar(); }; im.src = DIB[k][0] + '.webp'; });
+    bucle();
     window.addEventListener('resize', function () { if (document.body.contains(art) && estado !== 'jugando') dibujar(); });
     window.addEventListener('hashchange', function () { if (document.body.contains(art) && !art.closest('[hidden]') && estado !== 'jugando') bucle(); });
   }

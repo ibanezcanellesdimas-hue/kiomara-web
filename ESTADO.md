@@ -1,6 +1,6 @@
 # Estado de la web — Grupo Scout Kiomara
 
-Última actualización: 23/12/2026 (desde el Mac).
+Última actualización: 26/12/2026 (desde el Mac).
 
 **Desde el 17/12/2026 la web se lleva solo desde el Mac.** No trabajar en ella desde el PC.
 
@@ -8,7 +8,7 @@
 Web del Grupo Scout Kiomara (https://gskiomara.es): un único `index.html` en GitHub Pages, con una copia en un artefacto de Claude. Detalles y reglas en `CLAUDE.md`.
 
 ## Cómo está ahora
-- gskiomara.es y el artefacto tienen la misma versión de `index.html`.
+- gskiomara.es y el artefacto tienen la misma versión de `index.html`, con el minijuego «Baja, Kiocol» (semana 32, publicado el 26/12/2026). **Pendiente de publicar:** que las noticias respeten los saltos de línea (listas y resumen). Es añadir `white-space: pre-line` a `.noticia-resumen` y `.noticia-texto`; el usuario pidió dejarlo hecho en la carpeta del Mac sin publicarlo todavía.
 - Minijuego actual: **Salta, Kiocol** hasta 200 m (semana 31, id 14), publicado el 19/12/2026.
 - Edición limitada activa: **Navidad**, del 06/12/2026 al 06/01/2027. Halloween terminó el 05/12/2026.
 - La ayuda del minijuego muestra sola la edición activa.
@@ -53,4 +53,8 @@ _(Escrita el 19/12/2026 desde el Mac. Reescríbela al terminar algo.)_
 - Mejora posible, sin hacer: poner límite de tamaño y tipo a las fotos de noticias en Supabase (solo suben administradores).
 - Después vio que las noticias solo tenían fecha de publicación. Se añade la fecha de lo que se anuncia (un día o varios), sin hora ni lugar porque no los quiso. Sale arriba de la noticia en una línea discreta, solo con número y mes (pidió que no fuera una franja de color ni llevara el día de la semana), en gris con «Ya ha pasado» cuando termina, y la de publicación queda en pequeño. Probado en una copia y puesto en el artefacto.
 - El texto quedó en «El 16 de enero» o «Del 23 al 24 de enero». Publicado con su visto bueno y quitado el modo de prueba del artefacto. ChatGPT lo revisó: solo avisó de que «Ya ha pasado» no cambia en una página que se queda abierta a medianoche; se descartó porque se arregla al recargar.
-- Siguiente: lo que pida el usuario.
+- Después se redactó en el chat una noticia para el Piorutas (campamento de Pioneros y Rutas); la publica el usuario. Al prepararla se vio que las listas salían en una sola línea: arreglado en la carpeta, sin publicar.
+- 26/12: minijuego de snowboard «Baja, Kiocol», mucho más difícil que el anterior a petición suya: 1000 metros y 30 galletas para ganar, avalancha que persigue (la alejan las puertas y las rampas), hielo, bolas de nieve y noche con linterna. Objetos dibujados por ChatGPT; Kiocol es el dibujo original con gorro de Navidad, gafas y tabla encima, porque pidió cuidar los ojos (van en la punta de los cuernos).
+- Un robot de prueba gana unas 2 de cada 3 partidas jugando muy fino, 1 de cada 3 normal y casi ninguna a lo loco. Dura alrededor de un minuto. Falta probarlo en un móvil de verdad.
+- Lo probó en el artefacto y pidió subirlo tal cual. Publicado en la web, sin el arreglo de los saltos de línea de las noticias, que sigue pendiente.
+- Siguiente: publicar ese arreglo cuando lo pida.
