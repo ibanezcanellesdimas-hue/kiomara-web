@@ -1,6 +1,6 @@
 # Estado de la web — Grupo Scout Kiomara
 
-Última actualización: 26/12/2026 (desde el Mac).
+Última actualización: 31/12/2026 (desde el Mac).
 
 **Desde el 17/12/2026 la web se lleva solo desde el Mac.** No trabajar en ella desde el PC.
 
@@ -58,4 +58,6 @@ _(Escrita el 19/12/2026 desde el Mac. Reescríbela al terminar algo.)_
 - Un robot de prueba gana unas 2 de cada 3 partidas jugando muy fino, 1 de cada 3 normal y casi ninguna a lo loco. Dura alrededor de un minuto. Falta probarlo en un móvil de verdad.
 - Lo probó en el artefacto y pidió subirlo tal cual. Publicado en la web. Después pidió publicar también el arreglo de los saltos de línea de las noticias, y se hizo.
 - Pidió bajar un 5 % los cromos comunes y subírselo a los raros: común 65 %, raro 25 %, épico 9 %, legendario 1 % (`PROB_RAREZA` y el texto de la ayuda). Publicado en la web y en el artefacto.
-- Siguiente: lo que pida el usuario.
+- 31/12: 21 cromos nuevos (75 al 95): 11 comunes, 3 raros, 1 épico, 1 legendario y 5 de la edición de Navidad (salen hasta el 6/1/2027). Probabilidades nuevas: común 50 %, raro 30 %, épico 15 %, legendario 5 %. Publicado en la web y en el artefacto. Los cromos se piden en PNG y se convierten a webp de 500 × 707.
+- «Baja, Kiocol» les pareció fácil, pero se queda así. Para el siguiente minijuego quiere algo dificilísimo; ideas habladas: escalada con cuerda, cueva con gravedad invertida, doble Kiocol, lluvia de estrellas y torre. Sin elegir ni empezar.
+- Siguiente: elegir el próximo minijuego cuando el usuario quiera.
