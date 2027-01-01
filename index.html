@@ -1024,6 +1024,18 @@ html, body, [data-view] { overflow-x: clip; }
 .mjt-botones { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
 .mjt-cambio { margin: 2px 0 0; font-size: .92rem; color: var(--muted); text-align: center !important; }
 .mjt-enlace { font: inherit; font-weight: 700; color: var(--marino); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
+/* Año Nuevo 2027: se ve una vez al entrar, hasta el 6 de enero */
+.anio { position: fixed; inset: 0; z-index: 9990; overflow: hidden; cursor: pointer; touch-action: none; opacity: 0; transition: opacity .6s ease; background: radial-gradient(120% 80% at 50% 110%, #33497c 0%, #16223f 45%, #0a1124 100%); }
+.anio.si { opacity: 1; }
+.anio canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.anio-texto { position: absolute; left: 0; right: 0; margin: 0; text-align: center; font: 700 clamp(2.2rem, min(10vw, 11vh), 5rem)/1 var(--f-mano); color: #fff; opacity: 0; transform: translateY(14px) rotate(-3deg); transition: opacity .6s ease, transform .6s cubic-bezier(.3,1.5,.5,1); }
+.anio-kiocol { position: absolute; left: 50%; bottom: -2%; width: min(300px, 58vw, 36vh); margin-left: calc(min(300px, 58vw, 36vh) / -2); transform: translateY(125%); transition: transform .9s cubic-bezier(.25,1.35,.45,1); }
+.anio-kiocol svg { display: block; width: 100%; height: auto; overflow: visible; transform-origin: 50% 100%; animation: anio-baile 1.1s ease-in-out infinite alternate; }
+.anio.dentro .anio-texto { opacity: 1; transform: rotate(-3deg); }
+.anio.dentro .anio-kiocol { transform: none; }
+.anio-saltar { position: absolute; right: 14px; top: calc(14px + env(safe-area-inset-top, 0px)); min-height: 44px; padding: 8px 18px; border: 1.5px solid rgba(255,255,255,.55); border-radius: 999px; background: rgba(10,17,36,.55); color: #fff; font: 700 1rem var(--f-display); cursor: pointer; }
+@keyframes anio-baile { from { transform: rotate(-2.5deg); } to { transform: rotate(2.5deg); } }
+@media (prefers-reduced-motion: reduce) { .anio-kiocol, .anio-texto { transition: none; } .anio-kiocol svg { animation: none; } }
 .aviso-galleta { position: fixed; left: 16px; bottom: 16px; z-index: 9000; max-width: 380px; display: flex; gap: 12px; align-items: flex-start; background: #fff; border: 2px solid var(--marino); border-radius: 18px; padding: 14px 16px; box-shadow: 0 14px 30px rgba(0,0,0,.25); animation: galleta-entra .4s ease; transition: opacity .3s, transform .3s; }
 .cookies-cab { align-items: center !important; grid-template-columns: auto auto !important; justify-content: start; }
 @media (max-width: 620px) { .cookies-cab { grid-template-columns: 1fr !important; } }
@@ -3203,6 +3215,7 @@ img.foto, video.foto, img.noticia-img { cursor: zoom-in; }
         <tbody>
           <tr><td>sb-…-auth-token</td><td>Mantener abierta tu sesión del minijuego.</td><td>Hasta que pulsas Salir</td></tr>
           <tr><td>kiomara-aviso-cookies</td><td>Recordar que ya has visto el aviso de cookies.</td><td>Hasta que borras los datos del navegador</td></tr>
+          <tr><td>kiomara-feliz-2027</td><td>Recordar que ya has visto la felicitación de Año Nuevo.</td><td>Hasta que borras los datos del navegador</td></tr>
           <tr><td>kiomara-cromos-5</td><td>Guardar los cromos de tu colección.</td><td>Hasta que borras los datos del navegador</td></tr>
           <tr><td>kiomara-sobre-diario-5</td><td>Recordar si ya has abierto el sobre gratis de hoy.</td><td>Hasta que borras los datos del navegador</td></tr>
           <tr><td>kiomara-minijuego-semana-…</td><td>Guardar tus intentos del minijuego de la semana.</td><td>Hasta que borras los datos del navegador</td></tr>
@@ -6879,6 +6892,118 @@ img.foto, video.foto, img.noticia-img { cursor: zoom-in; }
     g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrir(g); } });
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') cerrar(); });
+})();
+</script>
+<script>
+/* Animación de Año Nuevo 2027. Se quita sola después del 6 de enero. */
+(function () {
+  var CLAVE = 'kiomara-feliz-2027', hoy = new Date();
+  if (hoy < new Date(2027, 0, 1) || hoy >= new Date(2027, 0, 7)) return;
+  // En el artefacto sale siempre, para poder verla otra vez al recargar
+  if (!window.claude) { try { if (localStorage.getItem(CLAVE)) return; } catch (e) {} }
+  var calma = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var COLORES = ['#f9dd3c', '#5b9bf0', '#f0655a', '#5fc46e', '#ffffff', '#c9d48f'];
+  function empezar() {
+    var capa = document.createElement('div'); capa.className = 'anio';
+    capa.innerHTML = '<canvas aria-hidden="true"></canvas><p class="anio-texto" role="status">¡Feliz año nuevo!</p>' +
+      '<div class="anio-kiocol" aria-hidden="true"><svg viewBox="0 0 420 373">' +
+      '<path d="M44 186 L-22 92" stroke="#1a1a1a" stroke-width="9" stroke-linecap="round"/><path d="M44 186 L-22 92" stroke="#c9ccd4" stroke-width="4" stroke-linecap="round"/>' +
+      '<image href="kiocol-anio.webp" x="-27.5" y="-38" width="472.5" height="419.6"/></svg></div>' +
+      '<button type="button" class="anio-saltar">Saltar</button>';
+    document.body.appendChild(capa);
+    var cv = capa.querySelector('canvas'), x = cv.getContext('2d'), texto = capa.querySelector('.anio-texto'), kio = capa.querySelector('.anio-kiocol svg');
+    var W, H, cx, cy, tam, cerrado = false, puntos = [], chispas = [], cohetes = [], t = 0, antes = 0, sig = .25, estallo = false;
+    function medir() {
+      var d = Math.min(window.devicePixelRatio || 1, 2);
+      W = capa.clientWidth; H = capa.clientHeight; cv.width = W * d; cv.height = H * d; x.setTransform(d, 0, 0, d, 0, 0);
+      tam = Math.min(W * .4, H * .32, 340); cx = W / 2; cy = H * .27;
+      texto.style.top = (cy + tam * .5) + 'px';
+      // Los puntos que dibujan «2027»
+      var c = document.createElement('canvas'), g = c.getContext('2d', { willReadFrequently: true }), cw = Math.ceil(tam * 2.6), ch = Math.ceil(tam * 1.1);
+      c.width = cw; c.height = ch; g.font = '800 ' + tam + 'px "Bricolage Grotesque", "Trebuchet MS", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('2027', cw / 2, ch / 2);
+      var datos = g.getImageData(0, 0, cw, ch).data, paso = Math.max(4, tam / 30), n = 0, nuevos = [];
+      for (var b = paso / 2; b < ch; b += paso) for (var a = paso / 2; a < cw; a += paso) {
+        if (datos[((b | 0) * cw + (a | 0)) * 4 + 3] < 128) continue;
+        nuevos.push({ x: cx + a - cw / 2, y: cy + b - ch / 2, r: paso * .36, f: (n * 2.4) % 6.28, v: .75 + (n * 7 % 10) / 20, c: n % 9 === 0 ? '#fff' : n % 4 === 0 ? '#ffc62e' : '#f9dd3c' }); n++;
+      }
+      puntos = nuevos;
+    }
+    function explotar(px, py, n, fuerza) {
+      var c = COLORES[Math.random() * COLORES.length | 0], c2 = Math.random() < .4 ? '#fff' : c, aro = Math.random() < .3;
+      for (var i = 0; i < n; i++) {
+        var a = Math.PI * 2 * i / n + Math.random() * .1, v = fuerza * (aro ? 1 : Math.sqrt(Math.random()) * .95 + .1);
+        chispas.push({ x: px, y: py, vx: Math.cos(a) * v, vy: Math.sin(a) * v, vida: 0, dura: 1 + Math.random() * .8, c: i % 3 ? c : c2, r: 1.3 + Math.random() * 1.2 });
+      }
+    }
+    function pintar(ahora) {
+      if (!capa.isConnected) return;
+      var dt = Math.min((ahora - (antes || ahora)) / 1000, .05); antes = ahora; t += dt;
+      var fin = t > 6.2;
+      x.globalCompositeOperation = 'destination-out'; x.globalAlpha = 1; x.fillStyle = 'rgba(0,0,0,' + (1 - Math.pow(.0015, dt)).toFixed(3) + ')'; x.fillRect(0, 0, W, H);
+      x.globalCompositeOperation = 'lighter';
+      var fuerza = Math.min(Math.max(Math.min(W, H) * .42, 170), 330);
+      sig -= dt;
+      if (sig <= 0 && !fin) {
+        sig = .22 + Math.random() * .3;
+        var lado = Math.random() < .5 ? Math.random() * .36 : .64 + Math.random() * .36;
+        cohetes.push({ x: W * lado, y: H + 8, vx: (Math.random() - .5) * 30, meta: H * (.08 + Math.random() * .5), v: H * 1.25, c: '#ffe9a8' });
+      }
+      if (!estallo && t > .35 && !cohetes.some(function (c) { return c.gran; })) cohetes.push({ x: cx, y: H + 8, vx: 0, meta: cy, v: H * 1.15, c: '#f9dd3c', gran: true });
+      cohetes = cohetes.filter(function (c) {
+        c.y -= c.v * dt; c.x += c.vx * dt;
+        x.globalAlpha = 1; x.fillStyle = c.c; x.beginPath(); x.arc(c.x, c.y, c.gran ? 3.4 : 2, 0, 7); x.fill();
+        if (c.y > c.meta) return true;
+        if (c.gran) { estallo = t; explotar(c.x, c.meta, 90, fuerza * 1.3); capa.classList.add('dentro'); }
+        else explotar(c.x, c.meta, W < 600 ? 46 : 70, fuerza * (.7 + Math.random() * .5));
+        return false;
+      });
+      chispas = chispas.filter(function (p) {
+        p.vida += dt; if (p.vida > p.dura) return false;
+        var f = Math.pow(p.luz ? .1 : .18, dt); p.vx *= f; p.vy = p.vy * f + 95 * dt; p.x += p.vx * dt; p.y += p.vy * dt;
+        x.globalAlpha = 1 - p.vida / p.dura; x.fillStyle = p.c; x.beginPath(); x.arc(p.x, p.y, p.r, 0, 7); x.fill();
+        return true;
+      });
+      if (estallo) {
+        x.globalCompositeOperation = 'source-over';
+        puntos.forEach(function (p) {
+          var k = Math.min((t - estallo) / p.v, 1); k = 1 - Math.pow(1 - k, 4);
+          x.globalAlpha = k * (.82 + .18 * Math.sin(t * 7 + p.f)); x.fillStyle = p.c;
+          x.beginPath(); x.arc(cx + (p.x - cx) * k, cy + (p.y - cy) * k, p.r, 0, 7); x.fill();
+        });
+        // Bengala de Kiocol
+        if (t - estallo > .8 && !fin) {
+          var m = kio.getScreenCTM(), o = capa.getBoundingClientRect(), bx = m.a * -22 + m.c * 92 + m.e - o.left, by = m.b * -22 + m.d * 92 + m.f - o.top;
+          for (var i = 0; i < 3; i++) { var a = Math.random() * 6.28, v = 50 + Math.random() * 150; chispas.push({ x: bx, y: by, vx: Math.cos(a) * v, vy: Math.sin(a) * v, vida: 0, dura: .25 + Math.random() * .3, c: i ? '#ffe27a' : '#fff', r: 1.2, luz: 1 }); }
+        }
+      }
+      if (t > 7.2) cerrar();
+      requestAnimationFrame(pintar);
+    }
+    function cerrar() {
+      if (cerrado) return; cerrado = true;
+      capa.classList.remove('si'); capa.style.pointerEvents = 'none';
+      window.removeEventListener('resize', medir); document.removeEventListener('keydown', tecla);
+      setTimeout(function () { capa.remove(); }, 650);
+    }
+    function tecla(e) { if (e.key === 'Escape') cerrar(); }
+    capa.addEventListener('click', cerrar); document.addEventListener('keydown', tecla); window.addEventListener('resize', medir);
+    try { localStorage.setItem(CLAVE, '1'); } catch (e) {}
+    medir(); capa.offsetWidth; capa.classList.add('si');
+    if (calma) { // Sin movimiento: solo la felicitación
+      capa.classList.add('dentro');
+      var fijo = function () { x.clearRect(0, 0, W, H); puntos.forEach(function (p) { x.fillStyle = p.c; x.beginPath(); x.arc(p.x, p.y, p.r, 0, 7); x.fill(); }); };
+      fijo(); window.addEventListener('resize', fijo); setTimeout(cerrar, 6000); return;
+    }
+    requestAnimationFrame(pintar);
+  }
+  // Espera a que la pestaña esté a la vista y a que carguen las letras
+  function listo() {
+    if (document.hidden) { document.addEventListener('visibilitychange', function v() { if (!document.hidden) { document.removeEventListener('visibilitychange', v); listo(); } }); return; }
+    var hecho = false, ya = function () { if (!hecho) { hecho = true; empezar(); } };
+    setTimeout(ya, 1500);
+    if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('800 80px "Bricolage Grotesque"'), document.fonts.load('700 40px Caveat')]).then(ya, ya); else ya();
+  }
+  listo();
 })();
 </script>
 </body></html>
