@@ -10,7 +10,7 @@ Web del Grupo Scout Kiomara (https://gskiomara.es): un único `index.html` en Gi
 ## Cómo está ahora
 - gskiomara.es y el artefacto tienen la misma versión de `index.html`, con el minijuego «Baja, Kiocol» (semana 32, publicado el 26/12/2026). Las noticias ya respetan los saltos de línea (listas y resumen).
 - Minijuego actual: **Salta, Kiocol** hasta 200 m (semana 31, id 14), publicado el 19/12/2026.
-- Edición limitada activa: **Navidad**, del 06/12/2026 al 06/01/2027. Halloween terminó el 05/12/2026.
+- Edición limitada activa: **Navidad**, del 06/12/2026 al 31/01/2027 (alargada el 02/01/2027; antes acababa el 6). Halloween terminó el 05/12/2026.
 - La ayuda del minijuego muestra sola la edición activa.
 - Carpeta del proyecto: `Web Kiomara` en el Escritorio de OneDrive (en el Mac, `~/Library/CloudStorage/OneDrive-Personal/Desktop/Web Kiomara`). GitHub es la copia que manda.
 
@@ -32,7 +32,7 @@ Web del Grupo Scout Kiomara (https://gskiomara.es): un único `index.html` en Gi
 - Para el siguiente minijuego: `SEMANA` a 32 y cambiar el «Ahora es …» de la ayuda.
 - **Dos tops (idea del grupo, sin empezar):** top 5 de cromos, sin premio; y top 5 de puntos del minijuego: al ganar el sobre, puntos a 0 y 5 intentos, cuenta la mejor partida y el sábado el primero gana un sobre de 1 cromo. Supuesto sin confirmar: 5 intentos por semana. Necesita cambios en Supabase (hoy cada uno solo lee lo suyo) y en el aviso de privacidad, y enseñar los usuarios solo a cuentas aprobadas. Los puntos se calculan en el móvil: se pueden falsear.
 - Los minijuegos se cambian normalmente los sábados por la tarde, cuando el usuario lo pida; primero en el artefacto.
-- Navidad termina el 06/01/2027 (último día): sus cromos conseguidos pasan solos al baúl (comprobado en el código). No hay que hacer ni preguntar nada; si el grupo quiere otra edición, la pedirá.
+- Navidad termina el 31/01/2027 (último día): sus cromos conseguidos pasan solos al baúl (comprobado en el código). No hay que hacer ni preguntar nada; si el grupo quiere otra edición, la pedirá.
 - En GitHub sigue la rama `minijuego-rastro`, ya incluida en `main`; se puede borrar si el usuario quiere.
 - En el Escritorio hay un `web-kiomara.zip` del 23/10/2026 (copia antigua); no se ha tocado.
 
@@ -58,7 +58,8 @@ _(Escrita el 19/12/2026 desde el Mac. Reescríbela al terminar algo.)_
 - Un robot de prueba gana unas 2 de cada 3 partidas jugando muy fino, 1 de cada 3 normal y casi ninguna a lo loco. Dura alrededor de un minuto. Falta probarlo en un móvil de verdad.
 - Lo probó en el artefacto y pidió subirlo tal cual. Publicado en la web. Después pidió publicar también el arreglo de los saltos de línea de las noticias, y se hizo.
 - Pidió bajar un 5 % los cromos comunes y subírselo a los raros: común 65 %, raro 25 %, épico 9 %, legendario 1 % (`PROB_RAREZA` y el texto de la ayuda). Publicado en la web y en el artefacto.
-- 31/12: 21 cromos nuevos (75 al 95): 11 comunes, 3 raros, 1 épico, 1 legendario y 5 de la edición de Navidad (salen hasta el 6/1/2027). Probabilidades nuevas: común 50 %, raro 30 %, épico 15 %, legendario 5 %. Publicado en la web y en el artefacto. Los cromos se piden en PNG y se convierten a webp de 500 × 707.
+- 31/12: 21 cromos nuevos (75 al 95): 11 comunes, 3 raros, 1 épico, 1 legendario y 5 de la edición de Navidad (salen hasta el 31/1/2027). Probabilidades nuevas: común 50 %, raro 30 %, épico 15 %, legendario 5 %. Publicado en la web y en el artefacto. Los cromos se piden en PNG y se convierten a webp de 500 × 707.
 - «Baja, Kiocol» les pareció fácil, pero se queda así. Para el siguiente minijuego quiere algo dificilísimo; ideas habladas: escalada con cuerda, cueva con gravedad invertida, doble Kiocol, lluvia de estrellas y torre. Sin elegir ni empezar.
 - 01/01/2027: animación de Año Nuevo (fuegos, «2027» y Kiocol con gorro y bengala). No se puede saltar y se relanzó para todos (clave `kiomara-feliz-2027-2`). Sale una vez por navegador hasta el 6/1 y luego deja de salir sola; en el artefacto sale en cada recarga. Publicada en la web y en el artefacto. Kiocol con gorro lo dibujó ChatGPT (`kiocol-anio.webp`). La idea de regalar un sobre se dejó.
+- 02/01/2027: pidió alargar la edición limitada de Navidad hasta el 31/01/2027. Cambiada la fecha en `EDICIONES`; los cromos, sobres y códigos siguen igual. Publicado en la web y en el artefacto.
 - Siguiente: elegir el próximo minijuego cuando el usuario quiera.
